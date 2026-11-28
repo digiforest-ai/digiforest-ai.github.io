@@ -34,6 +34,11 @@
   .rm-btn:active { transform: translateY(2px); }
   .rm-tip { font-size: 15px; line-height: 1.7; margin-top: 12px; }
   .rm-tip b { color: var(--orange-d); }
+  .rm-links { display: grid; gap: 10px; }
+  .rm-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); background: var(--soft); border-radius: 14px; padding: 12px 16px; font-weight: 700; }
+  .rm-link small { display: block; font-weight: 400; color: var(--sub); font-size: 14px; }
+  .rm-link .e { font-size: 24px; }
+  .rm-link.survey { background: #fff3e6; }
   .rm-foot { text-align: center; color: var(--sub); font-size: 14px; margin-top: 28px; }
   .rm-foot a { color: var(--matcha-d); }
 </style>
@@ -42,8 +47,20 @@
 <main class="rm">
   <div class="rm-head">
     <h1>見本を、自分たち用に<br>作り変える</h1>
-    <p>見本をAIに見せて「これの自分たち版を」と頼むページです。</p>
+    <p>見本をAIに見せて「これの自分たち版を」と頼むページです。<br>今日使うページは、全部ここから開けます。</p>
   </div>
+
+  <section class="rm-card">
+    <h2>今日使うページ</h2>
+    <div class="rm-links">
+      <a class="rm-link" href="#s1"><span class="e">🗺️</span><span>① 図解を自分たち版に<small>見本画像と頼む文（このページの下）</small></span></a>
+      <a class="rm-link" href="#s2"><span class="e">💡</span><span>② ネタ箱を自分たち版に<small>頼む文（このページの下）</small></span></a>
+      <a class="rm-link" href="/taiken/neta/" target="_blank" rel="noopener"><span class="e">📦</span><span>ネタ箱<small>質問に答えて投稿ネタをためる</small></span></a>
+      <a class="rm-link" href="/taiken/blog/" target="_blank" rel="noopener"><span class="e">📝</span><span>活動レポートの下書きの素<small>活動の様子を記事の下書きに</small></span></a>
+      <a class="rm-link survey" href="https://docs.google.com/forms/d/e/1FAIpQLSe7kawVBXmohxq9w0mghx7Eqhytb3IhGWSywEGtCVu7Iv02Tg/viewform" target="_blank" rel="noopener"><span class="e">✍️</span><span>アンケート<small>最後に1分だけお願いします</small></span></a>
+    </div>
+    <p class="rm-tip">PCでは <b>digiforestai.com/1129</b> と打つと、このページが開きます。</p>
+  </section>
 
   <section class="rm-card">
     <h2><span class="n">0</span>はじめに1回だけ書く</h2>
@@ -55,7 +72,7 @@
     <p class="hint rm-hint">お配りした団体カードの「AIが読み取れていたこと」を写すと早いです。来た人の名前や事情は書かないでください。</p>
   </section>
 
-  <section class="rm-card">
+  <section class="rm-card" id="s1">
     <h2><span class="n">1</span>図解を自分たち版に</h2>
     <p class="sub">おすすめ：ChatGPT（画像づくりが得意）</p>
     <ol class="rm-steps">
@@ -70,7 +87,7 @@
     <p class="rm-tip"><b>DigiForestの言葉が残っていたら</b>「DigiForestの言葉が残っています。全部私たちの活動に入れ替えてください」と送ればOK。</p>
   </section>
 
-  <section class="rm-card">
+  <section class="rm-card" id="s2">
     <h2><span class="n">2</span>ネタ箱を自分たち版に</h2>
     <p class="sub">おすすめ：Gemini（ChatGPTの無料版は①で回数を使い切りやすいため）</p>
     <ol class="rm-steps">
