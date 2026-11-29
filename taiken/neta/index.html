@@ -140,9 +140,19 @@
     <ul class="box" id="box"></ul>
     <p class="box-empty" id="boxEmpty">まだ空っぽです。上の1問から始めましょう。</p>
     <div class="btns">
+      <button class="tk-btn" type="button" id="share">LINEなどで送る</button>
       <button class="tk-btn ghost" type="button" id="export">テキストで書き出す（控え用）</button>
     </div>
     <p class="note">ブラウザの履歴やデータを消すと、ネタ箱も消えます。ときどき「書き出す」で控えを残すと安心です。</p>
+
+    <details class="more">
+      <summary>もらったネタを読み込む</summary>
+      <p class="note" style="margin-top:8px">仲間から「LINEなどで送る」で届いた文を、そのまま全部貼ってください。同じネタは二重に入りません。ふつうのメモを貼った場合は、1行を1つのネタとして入れます。</p>
+      <textarea id="imp" placeholder="ここに貼る" aria-label="読み込む文"></textarea>
+      <div class="btns">
+        <button class="tk-btn green" type="button" id="impBtn">ネタ箱に読み込む</button>
+      </div>
+    </details>
   </section>
 
   <!-- 3 投稿する日 -->
@@ -297,6 +307,43 @@
   }
 
   const netaText = () => st.items.map(it => `・${it.t.replace(/\n+/g, " ")}${it.q ? `（Q. ${it.q}）` : ""}（${it.d}）`).join("\n");
+
+  // 仲間に送る
+  $("share").addEventListener("click", async () => {
+    if (!st.items.length) { toast("ネタ箱が空です"); return; }
+    const text = `ネタ箱のネタ（${st.items.length}件）\n\n${netaText()}\n\n▼ 自分のネタ箱に入れるには\nhttps://digiforestai.com/taiken/neta/ を開き、「もらったネタを読み込む」にこの文を全部貼る`;
+    if (navigator.share) {
+      try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    toast(await copy(text) ? "コピーしました。LINEに貼って送ってください" : "うまくいきませんでした");
+  });
+
+  // もらったネタを読み込む
+  $("impBtn").addEventListener("click", () => {
+    const raw = $("imp").value.trim();
+    if (!raw) { toast("送られてきた文を貼ってください"); $("imp").focus(); return; }
+    const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const marked = lines.filter(s => s.startsWith("・"));
+    const got = [];
+    if (marked.length) {
+      marked.forEach(s => {
+        const m = s.match(/^・(.*?)(?:（Q\. (.*)）)?（(\d{1,2}\/\d{1,2})）$/);
+        if (m) got.push({ d: m[3], q: m[2] || "", t: m[1] });
+        else got.push({ d: today(), q: "", t: s.slice(1).trim() });
+      });
+    } else {
+      lines.filter(s => !/^https?:\/\//.test(s)).forEach(s => got.push({ d: today(), q: "", t: s }));
+    }
+    const seen = new Set(st.items.map(it => it.t + "|" + it.d));
+    let added = 0;
+    got.forEach(it => {
+      if (!it.t || seen.has(it.t + "|" + it.d)) return;
+      seen.add(it.t + "|" + it.d); st.items.push(it); added++;
+    });
+    save(); render();
+    $("imp").value = "";
+    toast(added ? `${added}件 読み込みました` : "新しいネタはありませんでした");
+  });
 
   $("export").addEventListener("click", () => {
     if (!st.items.length) { toast("ネタ箱が空です"); return; }
