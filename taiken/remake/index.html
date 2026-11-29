@@ -39,6 +39,8 @@
   .rm-link small { display: block; font-weight: 400; color: var(--sub); font-size: 14px; }
   .rm-link .e { font-size: 24px; }
   .rm-link.survey { background: #fff3e6; }
+  .rm-mobile { margin-top: 20px; padding-top: 18px; border-top: 2px dashed var(--line); }
+  .rm-mobile h3 { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
   .rm-foot { text-align: center; color: var(--sub); font-size: 14px; margin-top: 28px; }
   .rm-foot a { color: var(--matcha-d); }
 </style>
@@ -54,7 +56,7 @@
     <h2>今日使うページ</h2>
     <div class="rm-links">
       <a class="rm-link" href="#s1"><span class="e">🗺️</span><span>① 図解を自分たち版に<small>見本画像と頼む文（このページの下）</small></span></a>
-      <a class="rm-link" href="#s2"><span class="e">💡</span><span>② ネタ箱を自分たち版に<small>頼む文（このページの下）</small></span></a>
+      <a class="rm-link" href="#s2"><span class="e">💡</span><span>② ネタ箱を自分たち版に<small>頼む文（このページの下・スマホ用もあり）</small></span></a>
       <a class="rm-link" href="#s3"><span class="e">📱</span><span>③ スマホでネタをためる<small>手順（このページの下）</small></span></a>
       <a class="rm-link" href="/taiken/neta/" target="_blank" rel="noopener"><span class="e">📦</span><span>ネタ箱<small>質問に答えて投稿ネタをためる</small></span></a>
       <a class="rm-link" href="/taiken/blog/" target="_blank" rel="noopener"><span class="e">📝</span><span>活動レポートの下書きの素<small>活動の様子を記事の下書きに</small></span></a>
@@ -102,6 +104,20 @@
     <div class="rm-btns"><button class="rm-btn" data-copy="p2">頼む文をコピー</button></div>
     <p class="rm-tip"><b>ボタンが動かないとき</b>「ボタンを押しても動きません。全部直して、完成したHTMLファイルをもう一度ください。」と同じ会話で送ればOK。</p>
     <p class="rm-tip"><b>文字（コード）だけ出たとき</b>全部コピーしてメモ帳に貼り、「〇〇のネタ箱.html」という名前で保存すると開けます。</p>
+
+    <div class="rm-mobile" id="s2m">
+      <h3>📱 スマホの人はこちら</h3>
+      <p class="sub">スマホは保存と添付がむずかしいので、Geminiの「Canvas」で同じ働きのネタ箱を一から作ってもらいます。見た目は見本と少し変わります。</p>
+      <ol class="rm-steps">
+        <li>Geminiアプリを開き、入力欄の「＋」や「ツール」から「Canvas」を選ぶ</li>
+        <li>下の頼む文をコピーして貼り、送る</li>
+        <li>できた画面で「今日の1問を出す」を押す。質問が出ればできあがり</li>
+      </ol>
+      <div class="rm-prompt" id="p2m"></div>
+      <div class="rm-btns"><button class="rm-btn" data-copy="p2m">スマホ用の頼む文をコピー</button></div>
+      <p class="rm-tip"><b>Canvasが見つからないとき</b>アプリによって名前や場所が違います。そのまま送っても作ってくれることが多いです。</p>
+      <p class="rm-tip"><b>質問を少し足すだけなら</b>AIは使わず、<a href="/taiken/neta/" target="_blank" rel="noopener">ネタ箱</a>の「自分たちの質問を足す」からできます。</p>
+    </div>
   </section>
 
   <section class="rm-card" id="s3">
@@ -128,6 +144,7 @@
   var actEl = document.getElementById('act');
   var p1 = document.getElementById('p1');
   var p2 = document.getElementById('p2');
+  var p2m = document.getElementById('p2m');
   function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   nameEl.value = get('rm-name');
@@ -147,6 +164,15 @@
       '・タイトルを「' + (nameEl.value.trim() || '〇〇') + 'のネタ箱」にする\n' +
       '・色を活動に合う色にする\n' +
       '完成したHTMLファイルを1つ、ダウンロードできる形でください。';
+    p2m.textContent =
+      'ネタ出しのページを、HTML1枚で作ってください。私たち「' + n + '」用です。\n' +
+      '私たちの活動：' + a + '\n' +
+      'できること：\n' +
+      '・「今日の1問を出す」ボタンで、この活動に合う投稿ネタの質問が1つ出る\n' +
+      '・質問への答えを書いて、ためておける\n' +
+      '・投稿する日に、ためた答えから「AIへの頼み方」の文を作ってコピーできる\n' +
+      '・タイトルは「' + (nameEl.value.trim() || '〇〇') + 'のネタ箱」、色は活動に合う色\n' +
+      '・スマホで見やすく';
     set('rm-name', nameEl.value);
     set('rm-act', actEl.value);
   }
