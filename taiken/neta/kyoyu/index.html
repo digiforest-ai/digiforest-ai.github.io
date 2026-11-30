@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みんなのネタ箱（共有版）｜DigiForest</title>
+<meta name="description" content="団体の仲間みんなで、投稿のネタを1つのネタ箱にためるページです。ネタは団体自身のGoogleスプレッドシートに保存されます。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#4f7d33">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261109">
+<style>
+  /* このページだけで使うスタイル（体験ページ /taiken/ と同じ見た目） */
+  body { font-size: 17px; background: var(--cream); }
+  .tk { max-width: 560px; margin: 0 auto; padding: 20px 16px 40px; }
+  .tk-head { text-align: center; padding: 8px 0 4px; }
+  .tk-head .badge { margin-bottom: 10px; font-size: 13px; }
+  .tk-head h1 { font-size: 26px; font-weight: 900; line-height: 1.4; }
+  .tk-head p { color: var(--sub); font-size: 15px; margin-top: 6px; }
+  .tk-panel { background: #fff; border-radius: var(--radius); padding: 22px 18px; margin-top: 18px; box-shadow: 0 6px 18px rgba(60, 80, 40, .08); }
+  .tk-panel h2 { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+  .tk-panel .desc { font-size: 14px; color: var(--sub); margin-bottom: 12px; }
+  .step-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--matcha); color: #fff; font-size: 14px; margin-right: 6px; line-height: 1; vertical-align: 3px; }
+  .tk input[type=text], .tk textarea { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; color: var(--ink); background: #fff; }
+  .tk textarea { min-height: 90px; resize: vertical; line-height: 1.7; }
+  .tk input[type=text]:focus, .tk textarea:focus { outline: none; border-color: var(--matcha); }
+  .warn { background: #fff4e5; border-left: 5px solid var(--orange); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .seg label { flex: 1 1 auto; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: block; text-align: center; padding: 9px 10px; border-radius: 14px; background: var(--soft); border: 2px solid transparent; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .seg input:checked + span { border-color: var(--matcha); background: #e6f0dc; }
+  .seg input:focus-visible + span { outline: 3px solid var(--orange); }
+  .lab { display: block; font-weight: 700; margin: 4px 0 6px; font-size: 15px; }
+  .tk-btn {
+    width: 100%; min-height: 54px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+    background: var(--orange); color: #fff; box-shadow: 0 4px 0 var(--orange-d);
+  }
+  .tk-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--orange-d); }
+  .tk-btn.green { background: var(--matcha); box-shadow: 0 4px 0 var(--matcha-d); }
+  .tk-btn.ghost { background: #fff; color: var(--sub); border: 2px solid var(--line); box-shadow: none; min-height: 48px; font-size: 15px; }
+  .btns { display: grid; gap: 10px; margin-top: 12px; }
+  .q { background: var(--soft); border-radius: 14px; padding: 16px; margin: 12px 0; font-size: 19px; font-weight: 900; line-height: 1.55; min-height: 64px; }
+  .q small { display: block; font-size: 12px; color: var(--matcha-d); font-weight: 700; margin-bottom: 2px; }
+  .q.empty { color: var(--sub); font-weight: 700; font-size: 15px; }
+  .count { display: inline-block; background: var(--orange); color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-left: 6px; vertical-align: 3px; }
+  .box { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .box li { background: var(--cream); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: start; }
+  .box .meta { font-size: 12px; color: var(--sub); grid-column: 1 / 2; }
+  .box .txt { white-space: pre-wrap; word-break: break-word; font-size: 16px; line-height: 1.6; grid-column: 1 / 2; }
+  .box .del { grid-column: 2; grid-row: 1 / span 2; border: 0; background: none; color: var(--sub); font: inherit; font-size: 13px; cursor: pointer; padding: 4px 6px; text-decoration: underline; }
+  .box-empty { color: var(--sub); font-size: 15px; text-align: center; padding: 14px 0 4px; }
+  .tk-text { white-space: pre-wrap; word-break: break-word; background: var(--soft); border-radius: 14px; padding: 14px; font-size: 15px; line-height: 1.8; margin-top: 10px; }
+  .ways { display: grid; gap: 10px; }
+  .ways div { background: var(--cream); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.65; }
+  .ways b { font-size: 17px; margin-right: 6px; }
+  .ways small { display: block; color: var(--sub); font-size: 13px; margin-top: 4px; }
+  /* もっと楽に：階段で上がっていく欄 */
+  .lvup { background: linear-gradient(160deg, #2f5a1f 0%, #4f7d33 100%); color: #fff; border-radius: var(--radius); padding: 24px 18px 20px; margin-top: 22px; box-shadow: 0 10px 26px rgba(40, 70, 20, .28); position: relative; overflow: hidden; }
+  .lvup::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,.07); }
+  .lvup .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: #ffd28a; }
+  .lvup h2 { font-size: 22px; font-weight: 900; margin: 2px 0 4px; color: #fff; }
+  .lvup .desc { color: rgba(255,255,255,.82); font-size: 14px; margin-bottom: 16px; }
+  .lv-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; position: relative; z-index: 1; }
+  .lv-steps li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 16px; padding: 14px 14px 14px 14px; font-size: 15px; line-height: 1.65; }
+  .lv-steps .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .lv-steps .lvl { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #ffd28a; line-height: 1; }
+  .lv-steps .lvl b { display: block; font-size: 22px; letter-spacing: 0; color: #fff; margin-top: 2px; }
+  .lv-steps .ttl { font-weight: 900; font-size: 17px; flex: 1; }
+  .stair { display: flex; align-items: flex-end; gap: 3px; height: 26px; flex: none; }
+  .stair i { width: 7px; border-radius: 2px; background: rgba(255,255,255,.22); }
+  .stair i:nth-child(1) { height: 25%; } .stair i:nth-child(2) { height: 50%; } .stair i:nth-child(3) { height: 75%; } .stair i:nth-child(4) { height: 100%; }
+  .stair i.on { background: #ffd28a; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-bottom: 6px; }
+  .chip.now { background: #fff; color: var(--matcha-d); }
+  .chip.intro { border: 1px solid rgba(255,255,255,.5); color: #fff; }
+  .lv-steps small { display: block; color: rgba(255,255,255,.75); font-size: 13px; margin-top: 4px; }
+  .lv-steps .tk-btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+  .lv-steps li.goal { background: linear-gradient(135deg, rgba(240,140,60,.35), rgba(255,210,138,.18)); border: 2px solid #ffd28a; box-shadow: 0 0 0 4px rgba(255,210,138,.15); }
+  .badge-goal { display: inline-block; background: #ffd28a; color: #3a2a10; font-size: 12px; font-weight: 900; border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+  .lvup .note { color: rgba(255,255,255,.7); position: relative; z-index: 1; }
+  details.more { margin-top: 10px; }
+  details.more summary { cursor: pointer; font-weight: 700; color: var(--matcha-d); font-size: 15px; }
+  .add-q { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+  .add-q button { border: 0; border-radius: 14px; background: var(--matcha); color: #fff; font: inherit; font-weight: 700; padding: 0 16px; cursor: pointer; }
+  .myq { list-style: none; padding: 0; margin: 8px 0 0; font-size: 15px; }
+  .myq li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .myq button { border: 0; background: none; color: var(--sub); text-decoration: underline; font: inherit; font-size: 13px; cursor: pointer; }
+  .note { font-size: 13px; color: var(--sub); margin-top: 10px; line-height: 1.6; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); text-align: center; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 10; }
+  .toast.show { opacity: 1; }
+  .tk-foot { text-align: center; font-size: 13px; color: var(--sub); padding: 24px 16px 32px; }
+  .tk-foot a { font-weight: 700; }
+  [hidden] { display: none !important; }
+  .who { display: inline-block; font-size: 12px; font-weight: 700; color: var(--matcha-d); background: #e6f0dc; border-radius: 999px; padding: 1px 10px; margin-right: 4px; }
+  .conn { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--matcha-d); background: #e6f0dc; border-radius: 999px; padding: 6px 14px; margin: 12px auto 0; width: max-content; max-width: 100%; }
+  .conn.demo { color: #7a4a10; background: #fff1dc; }
+  .conn i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  .setup ol { margin: 6px 0 12px 1.3em; font-size: 15px; line-height: 1.75; }
+  .setup code { font-size: 13px; background: var(--soft); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+  .linkbox { word-break: break-all; font-size: 13px; background: var(--cream); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+  .loading { color: var(--sub); font-size: 14px; text-align: center; padding: 10px 0; }
+  .tk-btn[disabled] { opacity: .55; cursor: wait; }
+</style>
+</head>
+<body>
+<main class="tk">
+  <div class="tk-head">
+    <span class="badge">投稿を続けるしくみ・共有版</span>
+    <h1>みんなのネタ箱</h1>
+    <p>仲間それぞれのスマホから、<br>1つのネタ箱に一言ずつ。</p>
+    <div class="conn" id="conn" hidden><i></i><span id="connText"></span></div>
+  </div>
+
+  <!-- 0 つなぐ（保存先がまだ無いときだけ出る） -->
+  <section class="tk-panel setup" id="setup" hidden>
+    <h2>はじめに：ネタ箱の保存先をつなぐ</h2>
+    <p class="desc">ネタは、団体のGoogleスプレッドシートに保存します。DigiForestには届きません。準備は代表の方が一度だけ行います。</p>
+    <ol>
+      <li><a href="/taiken/neta/kyoyu/setup.html">準備の手順</a>のとおり、スプレッドシートに「ネタ箱の仕組み」を入れる</li>
+      <li>最後に出てくる <code>https://script.google.com/macros/s/…/exec</code> のアドレスを下に貼る</li>
+    </ol>
+    <label class="lab" for="scriptUrl">保存先のアドレス</label>
+    <input type="text" id="scriptUrl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
+    <div class="btns">
+      <button class="tk-btn green" type="button" id="connect">つないで試す</button>
+    </div>
+    <p class="note">先に見た目だけ試したいときは <a href="#demo" id="demoLink">見本で試す</a>（この端末の中だけに入ります）。</p>
+  </section>
+
+  <div id="app" hidden>
+  <!-- 1 今日の1問 -->
+  <section class="tk-panel">
+    <h2><span class="step-no">1</span>今日の1問に答える</h2>
+    <p class="desc">思いつかない日は、質問に一言で答えるだけ。思いついたことがあれば、質問なしで書いてもOKです。</p>
+    <div class="seg" id="cats">
+      <label><input type="radio" name="cat" value="all" checked><span>ぜんぶ</span></label>
+      <label><input type="radio" name="cat" value="today"><span>今日のこと</span></label>
+      <label><input type="radio" name="cat" value="people"><span>人のこと</span></label>
+      <label><input type="radio" name="cat" value="heart"><span>思いのこと</span></label>
+      <label><input type="radio" name="cat" value="notice"><span>お知らせ前</span></label>
+    </div>
+    <button class="tk-btn green" type="button" id="draw">今日の1問を出す</button>
+    <div class="q empty" id="q">ボタンを押すと、ここに質問が出ます。</div>
+    <label class="lab" for="ans">一言メモ</label>
+    <p class="warn">相談に来た人の名前や話は書かないでください。「来てくれた方」などに置きかえればOKです。仲間全員が読めます。</p>
+    <textarea id="ans" maxlength="500" placeholder="例：「また来週も来るね」と言ってもらえた"></textarea>
+    <p class="note" style="margin-top:6px">🎤 書くのが面倒なときは、キーボードのマイクボタンを押して話すだけで入力できます。</p>
+    <label class="lab" for="me" style="margin-top:12px">書いた人（呼び名・なくてもOK）</label>
+    <input type="text" id="me" maxlength="12" placeholder="例：みき">
+    <div class="btns">
+      <button class="tk-btn" type="button" id="put">みんなのネタ箱に入れる</button>
+    </div>
+
+    <details class="more">
+      <summary>自分の質問を足す（このスマホだけ）</summary>
+      <div class="add-q">
+        <input type="text" id="newq" maxlength="60" placeholder="例：今月の季節のものは？" aria-label="足す質問">
+        <button type="button" id="addq">足す</button>
+      </div>
+      <ul class="myq" id="myq"></ul>
+    </details>
+  </section>
+
+  <!-- 2 みんなのネタ箱 -->
+  <section class="tk-panel">
+    <h2><span class="step-no">2</span>みんなのネタ箱<span class="count" id="count">0</span></h2>
+    <p class="desc">仲間が入れたネタも、ここに並びます。</p>
+    <p class="loading" id="loading">読み込み中…</p>
+    <ul class="box" id="box"></ul>
+    <p class="box-empty" id="boxEmpty" hidden>まだ空っぽです。上の1問から始めましょう。</p>
+    <div class="btns">
+      <button class="tk-btn ghost" type="button" id="reload">最新にする</button>
+      <button class="tk-btn ghost" type="button" id="export">テキストで書き出す（控え用）</button>
+    </div>
+  </section>
+
+  <!-- 3 投稿する日 -->
+  <section class="tk-panel">
+    <h2><span class="step-no">3</span>投稿する日：AIに渡す</h2>
+    <p class="desc">みんなのネタをまとめた「AIへの頼み方」を作ります。ChatGPT・Gemini・Claudeなど、ふだん使っているAIに貼るだけです。</p>
+    <label class="lab" for="org">団体・お店の名前</label>
+    <input type="text" id="org" maxlength="40" placeholder="例：〇〇の会">
+    <span class="lab" style="margin-top:12px">投稿先</span>
+    <div class="seg">
+      <label><input type="radio" name="sns" value="Instagram" checked><span>Instagram</span></label>
+      <label><input type="radio" name="sns" value="Facebook"><span>Facebook</span></label>
+      <label><input type="radio" name="sns" value="Threads"><span>Threads</span></label>
+      <label><input type="radio" name="sns" value="ブログ"><span>ブログ</span></label>
+    </div>
+    <button class="tk-btn green" type="button" id="make">AIへの頼み方を作ってコピー</button>
+    <div class="tk-text" id="prompt" hidden></div>
+    <p class="note">AIが出した文は、自分の言葉で少し直してから投稿してください。</p>
+  </section>
+
+  <!-- 4 仲間に配る -->
+  <section class="tk-panel">
+    <h2>仲間に配る</h2>
+    <p class="desc">このリンクを開いた人は、みんな同じネタ箱に入れられます。団体の仲間だけに送ってください（SNSなど公開の場には貼らない）。</p>
+    <div class="linkbox" id="shareLink"></div>
+    <div class="btns">
+      <button class="tk-btn" type="button" id="sendLink">LINEなどで仲間に送る</button>
+      <button class="tk-btn ghost" type="button" id="disconnect">このスマホから保存先を外す</button>
+    </div>
+    <p class="note">一度開けば、このスマホでは次から <a href="/taiken/neta/kyoyu/">このページ</a> を開くだけでつながります。</p>
+  </section>
+  </div>
+</main>
+
+<footer class="tk-foot">
+  <p>DigiForest（山中今日子）｜<a href="/taiken/neta/">ひとり用のネタ箱</a>｜<a href="/taiken/blog/">活動レポートの下書きの素</a>｜<a href="/">トップページへ</a></p>
+  <p>ネタは団体のGoogleスプレッドシートにだけ保存されます。DigiForestのサーバーには届きません。</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const LOCAL = "df-neta-kyoyu";      // この端末の設定（保存先・呼び名・自分の質問）
+  const DEMO = "df-neta-kyoyu-demo";  // 見本モードのネタ
+  const VALID = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+
+  const QUESTIONS = {
+    today: ["今日いちばん印象に残った一言は？", "準備で手間取ったことは？", "今日うまくいったことを1つ挙げると？", "今日の会で、写真に撮りたかった場面は？"],
+    people: ["最近来てくれた人で、気になった人は？（名前は出さずに）", "手伝ってくれている人の好きなところは？", "最近、だれかにお礼を言いたくなったことは？"],
+    heart: ["この活動を始めたきっかけは？", "続けていてよかったと思った瞬間は？", "この活動で、いちばん大事にしていることは？"],
+    notice: ["次の会で、来た人に持ち帰ってほしいものは？", "初めての人がよく迷うことは？", "初めての人に「これだけは知っておいて」と言うなら？"]
+  };
+  const CAT_NAME = { today: "今日のこと", people: "人のこと", heart: "思いのこと", notice: "お知らせ前", mine: "自分の質問" };
+
+  let st = { url: "", me: "", myq: [], org: "" };
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(LOCAL) || "{}")); } catch (e) {}
+  const save = () => { try { localStorage.setItem(LOCAL, JSON.stringify(st)); } catch (e) {} };
+
+  const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); };
+  const today = () => { const d = new Date(); return `${d.getMonth() + 1}/${d.getDate()}`; };
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+      t.remove(); return ok;
+    }
+  }
+
+  // ---- 保存先：リンクの # 以降に入れる（# 以降はどのサーバーにも送られない） ----
+  function fromHash() {
+    const h = location.hash.slice(1);
+    if (h === "demo") return "demo";
+    const m = h.match(/^s=(.+)$/);
+    if (m) { try { const u = decodeURIComponent(m[1]); if (VALID.test(u)) return u; } catch (e) {} }
+    return "";
+  }
+  let mode = fromHash() || (VALID.test(st.url) ? st.url : "");
+  const isDemo = () => mode === "demo";
+  const shareUrl = () => `${location.origin}/taiken/neta/kyoyu/#s=${encodeURIComponent(mode)}`;
+
+  // ---- 読み書き（スプレッドシート or 見本） ----
+  const demoLoad = () => { try { return JSON.parse(localStorage.getItem(DEMO) || "[]"); } catch (e) { return []; } };
+  const demoSave = a => { try { localStorage.setItem(DEMO, JSON.stringify(a)); } catch (e) {} };
+  async function api(body, url) {
+    const target = url || mode;
+    if (target === "demo") {
+      const a = demoLoad();
+      if (!body) return { ok: true, items: a };
+      if (body.action === "add") { const id = String(Date.now()); a.unshift({ id, d: body.d, q: body.q, t: body.t, w: body.w }); demoSave(a); return { ok: true, id }; }
+      if (body.action === "del") { demoSave(a.filter(x => x.id !== body.id)); return { ok: true }; }
+      return { ok: false };
+    }
+    // 本文を文字列で送ると text/plain になり、ブラウザの事前確認なしで Google に届く
+    const r = body
+      ? await fetch(target, { method: "POST", body: JSON.stringify(body) })
+      : await fetch(target + "?t=" + Date.now());
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }
+
+  let items = [];
+  async function load(quiet) {
+    $("loading").hidden = false;
+    try {
+      const res = await api();
+      if (!res || !res.ok) throw new Error("bad");
+      items = Array.isArray(res.items) ? res.items : [];
+      render();
+      if (!quiet) toast("最新にしました");
+    } catch (e) {
+      toast("読み込めませんでした。電波か保存先を確かめてください");
+    } finally { $("loading").hidden = true; }
+  }
+
+  // ---- 画面の切りかえ ----
+  function show() {
+    const on = !!mode;
+    $("setup").hidden = on;
+    $("app").hidden = !on;
+    $("conn").hidden = !on;
+    if (!on) return;
+    $("conn").classList.toggle("demo", isDemo());
+    $("connText").textContent = isDemo() ? "見本モード（この端末の中だけ）" : "団体のスプレッドシートにつながっています";
+    $("shareLink").textContent = isDemo() ? "見本モードでは配れません。保存先をつなぐと、ここに配る用のリンクが出ます。" : shareUrl();
+    $("sendLink").hidden = isDemo();
+    $("disconnect").textContent = isDemo() ? "見本をやめて保存先をつなぐ" : "このスマホから保存先を外す";
+    if (!isDemo()) { st.url = mode; save(); }
+    items = []; render();
+    load(true);
+  }
+
+  $("connect").addEventListener("click", async () => {
+    const u = $("scriptUrl").value.trim();
+    if (!VALID.test(u)) { toast("…/exec で終わるアドレスを貼ってください"); $("scriptUrl").focus(); return; }
+    $("connect").disabled = true;
+    try {
+      const res = await api(null, u);
+      if (!res || !res.ok) throw new Error("bad");
+      mode = u;
+      history.replaceState(null, "", "#s=" + encodeURIComponent(u));
+      show(); toast("つながりました");
+    } catch (e) {
+      toast("つながりませんでした。手順の「アクセスできるユーザー：全員」を確かめてください");
+    } finally { $("connect").disabled = false; }
+  });
+  $("demoLink").addEventListener("click", e => { e.preventDefault(); mode = "demo"; history.replaceState(null, "", "#demo"); show(); });
+  $("disconnect").addEventListener("click", () => {
+    if (!isDemo() && !confirm("このスマホから保存先を外しますか？（ネタは消えません。配られたリンクを開けば、またつながります）")) return;
+    if (!isDemo()) { st.url = ""; save(); }
+    mode = ""; items = [];
+    history.replaceState(null, "", location.pathname);
+    show();
+  });
+
+  // ---- 今日の1問 ----
+  let current = null;
+  function pool(cat) {
+    const mine = st.myq.map(q => ({ q, c: "mine" }));
+    if (cat === "all") return Object.entries(QUESTIONS).flatMap(([c, a]) => a.map(q => ({ q, c }))).concat(mine);
+    return QUESTIONS[cat].map(q => ({ q, c: cat }));
+  }
+  $("draw").addEventListener("click", () => {
+    const cat = document.querySelector("input[name=cat]:checked").value;
+    let list = pool(cat);
+    if (current && list.length > 1) list = list.filter(x => x.q !== current.q);
+    current = list[Math.floor(Math.random() * list.length)];
+    const box = $("q");
+    box.classList.remove("empty"); box.innerHTML = "";
+    const s = document.createElement("small"); s.textContent = CAT_NAME[current.c];
+    box.append(s, document.createTextNode(current.q));
+    $("draw").textContent = "別の質問にする";
+  });
+
+  $("me").value = st.me || "";
+  $("me").addEventListener("input", () => { st.me = $("me").value; save(); });
+
+  $("put").addEventListener("click", async () => {
+    const text = $("ans").value.trim();
+    if (!text) { toast("一言メモを書いてください"); $("ans").focus(); return; }
+    $("put").disabled = true;
+    try {
+      const res = await api({ action: "add", d: today(), q: current ? current.q : "", t: text, w: $("me").value.trim() });
+      if (!res || !res.ok) throw new Error("bad");
+      $("ans").value = "";
+      current = null;
+      $("q").className = "q empty";
+      $("q").textContent = "入れました。次の1問も、気が向いたらどうぞ。";
+      $("draw").textContent = "今日の1問を出す";
+      toast("みんなのネタ箱に入れました");
+      await load(true);
+    } catch (e) {
+      toast("入れられませんでした。書いた文は残しています");
+    } finally { $("put").disabled = false; }
+  });
+
+  function renderMyq() {
+    const ul = $("myq"); ul.innerHTML = "";
+    st.myq.forEach((q, i) => {
+      const li = document.createElement("li");
+      const sp = document.createElement("span"); sp.textContent = q;
+      const b = document.createElement("button"); b.type = "button"; b.textContent = "消す";
+      b.addEventListener("click", () => { st.myq.splice(i, 1); save(); renderMyq(); });
+      li.append(sp, b); ul.append(li);
+    });
+  }
+  $("addq").addEventListener("click", () => {
+    const q = $("newq").value.trim();
+    if (!q) return;
+    st.myq.push(q); save(); renderMyq();
+    $("newq").value = "";
+    toast("「ぜんぶ」から出るようになりました");
+  });
+
+  // ---- みんなのネタ箱 ----
+  function render() {
+    const ul = $("box"); ul.innerHTML = "";
+    items.forEach(it => {
+      const li = document.createElement("li");
+      const m = document.createElement("div"); m.className = "meta";
+      if (it.w) { const w = document.createElement("span"); w.className = "who"; w.textContent = it.w; m.append(w); }
+      m.append(document.createTextNode(it.d + (it.q ? "　Q. " + it.q : "")));
+      const t = document.createElement("div"); t.className = "txt"; t.textContent = it.t;
+      const b = document.createElement("button"); b.type = "button"; b.className = "del"; b.textContent = "消す";
+      b.addEventListener("click", async () => {
+        if (!confirm("このネタを、みんなのネタ箱から消しますか？")) return;
+        try { const res = await api({ action: "del", id: it.id }); if (!res || !res.ok) throw new Error("bad"); toast("消しました"); }
+        catch (e) { toast("消せませんでした"); }
+        load(true);
+      });
+      li.append(m, t, b); ul.append(li);
+    });
+    $("count").textContent = items.length;
+    $("boxEmpty").hidden = items.length > 0;
+  }
+  $("reload").addEventListener("click", () => load(false));
+
+  const netaText = () => items.map(it => `・${String(it.t).replace(/\n+/g, " ")}${it.q ? `（Q. ${it.q}）` : ""}（${it.d}${it.w ? "・" + it.w : ""}）`).join("\n");
+
+  $("export").addEventListener("click", () => {
+    if (!items.length) { toast("ネタ箱が空です"); return; }
+    const text = "みんなのネタ箱の控え\n\n" + netaText() + "\n";
+    try {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+      a.download = "netabako.txt";
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast("書き出しました");
+    } catch (e) {
+      copy(text).then(ok => toast(ok ? "コピーしました（メモ帳に貼って保存）" : "うまくいきませんでした"));
+    }
+  });
+
+  // ---- 投稿する日 ----
+  $("org").value = st.org || "";
+  $("org").addEventListener("input", () => { st.org = $("org").value; save(); });
+  $("make").addEventListener("click", async () => {
+    if (!items.length) { toast("先にネタ箱にネタを入れてください"); return; }
+    const sns = document.querySelector("input[name=sns]:checked").value;
+    const org = $("org").value.trim() || "【団体・お店の名前】";
+    const text = [
+      `私たちは宇治で活動している「${org}」です。`,
+      "下は、仲間みんなでためた投稿のネタのメモです（かっこ内は日付と書いた人）。",
+      "",
+      netaText(),
+      "",
+      "【お願い】",
+      `1. この中から、今週の${sns}に向くネタを3つ選び、それぞれ「なぜ向いているか」を一言で教えてください。`,
+      "2. 私が1つ選んだら、そのネタで投稿文を作ってください。",
+      "・メモにないこと（人数・名前・できごと・効果など）は足さないでください。",
+      "・人が特定されるような書き方はしないでください。書いた人の呼び名も本文には入れないでください。"
+    ].join("\n");
+    $("prompt").textContent = text;
+    $("prompt").hidden = false;
+    toast(await copy(text) ? "コピーしました。AIに貼ってください" : "下の文を長押ししてコピーしてください");
+  });
+
+  // ---- 仲間に配る ----
+  $("sendLink").addEventListener("click", async () => {
+    const text = `みんなのネタ箱です。思いついたことを一言ずつ入れてください。\n${shareUrl()}\n（団体の仲間だけで使うリンクです。外には貼らないでください）`;
+    if (navigator.share) {
+      try { await navigator.share({ text }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    toast(await copy(text) ? "コピーしました。LINEに貼って送ってください" : "うまくいきませんでした");
+  });
+
+  window.addEventListener("hashchange", () => { const h = fromHash(); if (h && h !== mode) { mode = h; show(); } });
+
+  renderMyq();
+  show();
+})();
+</script>
+</body>
+</html>

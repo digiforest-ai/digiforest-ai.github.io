@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>みんなのネタ箱：準備の手順｜DigiForest</title>
+<meta name="description" content="団体の仲間でネタ箱を共有するための準備手順です。Googleスプレッドシートに仕組みを入れて、保存先のアドレスを作ります。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#4f7d33">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261109">
+<style>
+  body { font-size: 17px; background: var(--cream); }
+  .tk { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+  .tk-head { text-align: center; padding: 8px 0 4px; }
+  .tk-head .badge { margin-bottom: 10px; font-size: 13px; }
+  .tk-head h1 { font-size: 26px; font-weight: 900; line-height: 1.4; }
+  .tk-head p { color: var(--sub); font-size: 15px; margin-top: 6px; }
+  .tk-panel { background: #fff; border-radius: var(--radius); padding: 22px 18px; margin-top: 18px; box-shadow: 0 6px 18px rgba(60, 80, 40, .08); }
+  .tk-panel h2 { font-size: 19px; font-weight: 900; margin-bottom: 8px; }
+  .step-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--matcha); color: #fff; font-size: 14px; margin-right: 6px; line-height: 1; vertical-align: 3px; }
+  .tk-panel p, .tk-panel li { font-size: 15px; line-height: 1.8; }
+  .tk-panel ol, .tk-panel ul { margin: 6px 0 0 1.3em; }
+  .tk-panel b.ui { background: var(--soft); border-radius: 6px; padding: 0 6px; }
+  .who { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--orange); border-radius: 999px; padding: 1px 10px; margin-bottom: 8px; }
+  .note { font-size: 13px; color: var(--sub); margin-top: 10px; line-height: 1.6; }
+  .warn { background: #fff4e5; border-left: 5px solid var(--orange); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-top: 12px; line-height: 1.7; }
+  pre.code { background: #1f2a17; color: #e8f0dc; border-radius: 14px; padding: 14px; font-size: 12px; line-height: 1.55; overflow: auto; max-height: 260px; margin-top: 10px; }
+  .tk-btn {
+    width: 100%; min-height: 52px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+    background: var(--orange); color: #fff; box-shadow: 0 4px 0 var(--orange-d); margin-top: 12px;
+  }
+  .tk-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--orange-d); }
+  .tk-btn.green { background: var(--matcha); box-shadow: 0 4px 0 var(--matcha-d); display: grid; place-items: center; text-decoration: none; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .tk-foot { text-align: center; font-size: 13px; color: var(--sub); padding: 24px 16px 32px; }
+  .tk-foot a { font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="tk">
+  <div class="tk-head">
+    <span class="badge">みんなのネタ箱・準備</span>
+    <h1>ネタ箱を仲間で共有する<br>準備の手順</h1>
+    <p>代表の方が一度だけ。パソコンで15分ほどです。</p>
+  </div>
+
+  <section class="tk-panel">
+    <h2>しくみ</h2>
+    <p>仲間のスマホ → <b>みんなのネタ箱のページ</b> → <b>団体のGoogleスプレッドシート</b>。ネタはスプレッドシートにだけたまります。DigiForestのサーバーには届きません。</p>
+    <p class="note">用意するもの：団体で使うGoogleアカウント（無料）とパソコン。独自ドメインやサーバーはいりません。</p>
+  </section>
+
+  <section class="tk-panel">
+    <span class="who">代表の方</span>
+    <h2><span class="step-no">1</span>スプレッドシートを作る</h2>
+    <ol>
+      <li>団体のGoogleアカウントで <b>Googleスプレッドシート</b> を開き、空白のシートを新しく作る</li>
+      <li>名前を「みんなのネタ箱」などにする</li>
+    </ol>
+  </section>
+
+  <section class="tk-panel">
+    <span class="who">代表の方</span>
+    <h2><span class="step-no">2</span>仕組みを貼る</h2>
+    <ol>
+      <li>上のメニュー <b class="ui">拡張機能</b> → <b class="ui">Apps Script</b> を開く</li>
+      <li>最初から入っている文字を全部消して、下の「仕組み」をそのまま貼る</li>
+      <li>💾（保存）を押す</li>
+    </ol>
+    <button class="tk-btn" type="button" id="copyCode">仕組みをコピー</button>
+    <pre class="code" id="code">読み込み中…</pre>
+  </section>
+
+  <section class="tk-panel">
+    <span class="who">代表の方</span>
+    <h2><span class="step-no">3</span>アドレスを作る（デプロイ）</h2>
+    <ol>
+      <li>右上の <b class="ui">デプロイ</b> → <b class="ui">新しいデプロイ</b></li>
+      <li>⚙（種類の選択）→ <b class="ui">ウェブアプリ</b></li>
+      <li>次のユーザーとして実行：<b class="ui">自分</b></li>
+      <li>アクセスできるユーザー：<b class="ui">全員</b></li>
+      <li><b class="ui">デプロイ</b> を押す。「アクセスを承認」→ 団体のアカウントを選ぶ</li>
+      <li>「このアプリは確認されていません」と出たら <b class="ui">詳細</b> → <b class="ui">（安全ではないページ）に移動</b> → <b class="ui">許可</b></li>
+      <li>出てきた <b>ウェブアプリのURL</b>（…/exec で終わる）をコピー</li>
+    </ol>
+    <p class="warn">6の画面は、自分で作った仕組みに自分のスプレッドシートを使う許可を出す確認です。Googleの審査を受けていない仕組みには必ず出ます。許可するのは、このスプレッドシートを読み書きすることだけです。</p>
+  </section>
+
+  <section class="tk-panel">
+    <span class="who">代表の方</span>
+    <h2><span class="step-no">4</span>つないで、仲間に配る</h2>
+    <ol>
+      <li>下のボタンでネタ箱を開き、「保存先のアドレス」にURLを貼って <b class="ui">つないで試す</b></li>
+      <li>ためしに1つネタを入れ、スプレッドシートの「ネタ箱」シートに1行増えたら成功</li>
+      <li>ページ下の <b class="ui">LINEなどで仲間に送る</b> で、団体のグループLINEなどに送る</li>
+    </ol>
+    <a class="tk-btn green" href="/taiken/neta/kyoyu/">みんなのネタ箱を開く</a>
+  </section>
+
+  <section class="tk-panel">
+    <h2>知っておくこと</h2>
+    <ul>
+      <li>配るリンクを知っている人は、だれでもネタを入れたり消したりできます。<b>団体の仲間だけ</b>に送り、SNSなど公開の場には貼らないでください。</li>
+      <li>リンクが外に出てしまったら、Apps Script で <b class="ui">デプロイを管理</b> → 古いデプロイを <b class="ui">アーカイブ</b> し、手順3からやり直すと新しいリンクになります（ネタは残ります）。</li>
+      <li>ネタの直しや並べ替えは、スプレッドシートで直接できます。消したいネタは行ごと消してください。</li>
+      <li>相談に来た人の名前や話は書かないルールを、仲間でも共有してください。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="tk-foot">
+  <p>DigiForest（山中今日子）｜<a href="/taiken/neta/kyoyu/">みんなのネタ箱</a>｜<a href="/taiken/neta/">ひとり用のネタ箱</a>｜<a href="/">トップページへ</a></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2000); };
+  let code = "";
+  fetch("netabako.gs").then(r => r.ok ? r.text() : Promise.reject()).then(t => { code = t; $("code").textContent = t; })
+    .catch(() => { $("code").textContent = "読み込めませんでした。ページを開き直してください。"; });
+  $("copyCode").addEventListener("click", async () => {
+    if (!code) return;
+    try { await navigator.clipboard.writeText(code); toast("コピーしました。Apps Script に貼ってください"); }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents($("code"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      toast("選択しました。Ctrl+C でコピーしてください");
+    }
+  });
+})();
+</script>
+</body>
+</html>
