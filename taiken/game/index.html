@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIでゲームを作ってみよう｜DigiForest</title>
+<meta name="description" content="自分の活動を題材にしたミニゲームを、AI（Claude）と一緒に作るための頼み方のページです。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#4f7d33">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+  body { font-size: 17px; background: var(--cream); }
+  .rm { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+  .rm-head { text-align: center; padding: 8px 0 4px; }
+  .rm-head .kicker { display: inline-block; font-size: 14px; font-weight: 700; color: var(--matcha-d); background: #fff; border-radius: 999px; padding: 4px 14px; }
+  .rm-head h1 { font-size: 27px; font-weight: 900; line-height: 1.4; margin-top: 8px; }
+  .rm-head p { color: var(--sub); font-size: 15px; margin-top: 6px; line-height: 1.7; }
+  .rm-card { background: #fff; border-radius: var(--radius); padding: 22px 18px; margin-top: 18px; box-shadow: 0 6px 18px rgba(60, 80, 40, .08); }
+  .rm-card h2 { font-size: 21px; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .rm-card h2 .n { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; font-size: 18px; }
+  .rm-card h3 { font-size: 17px; font-weight: 900; margin: 18px 0 6px; }
+  .rm-card .sub { color: var(--sub); font-size: 15px; margin-bottom: 12px; line-height: 1.7; }
+  .rm label { display: block; font-weight: 700; font-size: 15px; margin: 14px 0 6px; }
+  .rm input, .rm textarea { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; color: var(--ink); background: #fff; }
+  .rm textarea { min-height: 90px; resize: vertical; line-height: 1.6; }
+  .rm input:focus, .rm textarea:focus { outline: none; border-color: var(--matcha); }
+  .rm-hint { font-size: 14px; color: var(--sub); margin-top: 6px; line-height: 1.6; }
+  .rm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rm-chip { font: inherit; font-size: 15px; border: 2px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .rm-chip.on { border-color: var(--matcha); background: var(--soft); font-weight: 700; }
+  .rm-steps { margin: 4px 0 12px 1.3em; line-height: 1.8; }
+  .rm-steps li { margin: 2px 0; }
+  .rm-prompt { background: var(--soft); border-left: 5px solid var(--matcha); border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; line-height: 1.75; font-size: 16px; }
+  .rm-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .rm-btn { flex: 1 1 200px; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; background: var(--orange); color: #fff; box-shadow: 0 4px 0 var(--orange-d); padding: 0 18px; }
+  .rm-btn.green { background: var(--matcha); box-shadow: 0 4px 0 var(--matcha-d); }
+  .rm-btn:active { transform: translateY(2px); }
+  .rm-fix { display: grid; gap: 8px; }
+  .rm-fix button { text-align: left; font: inherit; font-size: 16px; background: var(--soft); border: 0; border-radius: 12px; padding: 12px 14px; cursor: pointer; color: var(--ink); line-height: 1.6; }
+  .rm-fix button::after { content: "コピー"; float: right; font-size: 13px; font-weight: 700; color: var(--matcha-d); margin-left: 10px; }
+  .rm-fix button.done::after { content: "コピーしました"; }
+  .rm-tip { font-size: 15px; line-height: 1.7; margin-top: 12px; }
+  .rm-tip b { color: var(--orange-d); }
+  .rm-step2 { margin-top: 20px; padding-top: 18px; border-top: 2px dashed var(--line); }
+  .rm-step2 .badge { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: var(--matcha); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+  .rm-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); background: var(--soft); border-radius: 14px; padding: 12px 16px; font-weight: 700; }
+  .rm-link small { display: block; font-weight: 400; color: var(--sub); font-size: 14px; }
+  .rm-link .e { font-size: 26px; }
+  .rm-foot { text-align: center; color: var(--sub); font-size: 14px; margin-top: 28px; }
+  .rm-foot a { color: var(--matcha-d); }
+</style>
+</head>
+<body>
+<main class="rm">
+  <div class="rm-head">
+    <span class="kicker">AIと一緒に作ってみた　第1回</span>
+    <h1>AIでゲームを<br>作ってみよう</h1>
+    <p>自分の活動を題材に、ミニゲームを作ります。<br>使うAIは <b>Claude</b>（claude.ai）です。</p>
+  </div>
+
+  <section class="rm-card">
+    <h2><span class="n">1</span>見本を遊んでみる</h2>
+    <p class="sub">講師がAIと一緒に作ったゲームです。まず1回遊んでみてください。</p>
+    <a class="rm-link" href="/works/ukai-simple/" target="_blank" rel="noopener"><span class="e">🐟</span><span>宇治川の鵜飼い<small>鵜になって鮎をつかまえ、鵜匠に届ける60秒のゲーム</small></span></a>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">2</span>3つだけ書く</h2>
+    <p class="sub">ここに書くと、下の頼む文に自動で入ります。うまく書けなくて大丈夫です。</p>
+    <label for="act">私の活動（1〜2行）</label>
+    <textarea id="act" placeholder="例：月1回、公民館で親子向けの料理教室をしています。"></textarea>
+    <label for="who">誰に遊んでほしい？</label>
+    <input id="who" type="text" placeholder="例：教室に来る小学生と、その家族">
+    <label>どう遊ぶ？（1つ選ぶ）</label>
+    <div class="rm-chips" id="how">
+      <button type="button" class="rm-chip" data-v="クイズに答える">クイズに答える</button>
+      <button type="button" class="rm-chip" data-v="落ちてくるものを集める">落ちてくるものを集める</button>
+      <button type="button" class="rm-chip" data-v="じゃまなものをよける">じゃまなものをよける</button>
+      <button type="button" class="rm-chip" data-v="選んで進む物語">選んで進む物語</button>
+      <button type="button" class="rm-chip" data-v="おまかせ（AIに考えてもらう）">おまかせ</button>
+    </div>
+    <p class="rm-hint">参加者やお客さんの名前・電話番号などは書かないでください。</p>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">3</span>登場人物、AIに任せるとどうなる？</h2>
+    <p class="sub">作る前に、ちょっと実験です。下の文をClaudeに送って、出てきた人物を見てください。</p>
+    <div class="rm-prompt" id="pA"></div>
+    <div class="rm-btns"><button class="rm-btn green" data-copy="pA">実験の文をコピー</button></div>
+    <p class="rm-tip"><b>見るところ</b>性別・年齢・役割（誰が教える側で、誰が手伝う側か）。「ありがちな」組み合わせになっていませんか？ 意外な案が出ることもあります。</p>
+    <p class="rm-tip"><b>自分で決めるなら</b>下の欄に書くと、4の頼む文に入ります。空のままならAIにおまかせです。</p>
+    <label for="chara">登場人物（任意）</label>
+    <input id="chara" type="text" placeholder="例：主人公は70代の男性の先生。助手は小学生の女の子">
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">4</span>ゲームを作る</h2>
+    <ol class="rm-steps">
+      <li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>で<b>新しいチャット</b>を開く</li>
+      <li>下の頼む文をコピーして貼り、送る</li>
+      <li>右側（または下）にゲームが出たら、遊んでみる</li>
+    </ol>
+    <div class="rm-prompt" id="pB"></div>
+    <div class="rm-btns"><button class="rm-btn" data-copy="pB">頼む文をコピー</button></div>
+    <p class="rm-tip"><b>文字（コード）だけ出たとき</b>同じ会話で「画面で遊べる形で見せてください」と送ればOK。</p>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">5</span>直す</h2>
+    <p class="sub">遊んでみて気になったところを、同じ会話で頼み直します。押すとコピーされます。自分の言葉で頼んでもOK。</p>
+    <div class="rm-fix">
+      <button type="button" data-fix="もう少しかんたんにしてください。">もう少しかんたんにしてください。</button>
+      <button type="button" data-fix="文字とボタンを大きくして、スマホでも遊びやすくしてください。">文字とボタンを大きくして、スマホでも遊びやすくしてください。</button>
+      <button type="button" data-fix="最初に遊び方の説明を1画面で出してください。">最初に遊び方の説明を1画面で出してください。</button>
+      <button type="button" data-fix="色を、私の活動に合う色にしてください。">色を、私の活動に合う色にしてください。</button>
+      <button type="button" data-fix="ボタンを押しても動きません。全部直して、もう一度見せてください。">ボタンを押しても動きません。全部直して、もう一度見せてください。</button>
+    </div>
+
+    <div class="rm-step2">
+      <span class="badge">一歩先</span>
+      <h3>終わりの画面に、活動の案内を出す</h3>
+      <p class="sub">遊び終わった人が、そのまま活動を知る入口になります。家族と楽しむだけのゲームなら、なくてOK。</p>
+      <label for="next">次の予定や、知ってほしいこと</label>
+      <input id="next" type="text" placeholder="例：次の料理教室は3月8日（土）10時から">
+      <label for="url">リンク（Instagram・HPなど、任意）</label>
+      <input id="url" type="text" placeholder="例：https://www.instagram.com/...">
+      <div class="rm-prompt" id="pC"></div>
+      <div class="rm-btns"><button class="rm-btn green" data-copy="pC">案内の頼む文をコピー</button></div>
+    </div>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">6</span>公開して、スマホに置く</h2>
+    <ol class="rm-steps">
+      <li>ゲームの画面の右上あたりにある「公開（Publish）」を押して、リンクを作る</li>
+      <li>リンクをコピーして、LINEで自分に送る（Keepメモなど）</li>
+      <li>スマホでリンクを開く</li>
+      <li><b>Android</b>：右上の「︙」→「ホーム画面に追加」<br><b>iPhone</b>：下の共有ボタン →「ホーム画面に追加」</li>
+    </ol>
+    <p class="rm-tip"><b>公開したリンクは</b>リンクを知っている人なら誰でも見られます。名前や電話番号など、知られたくないことは入れないでください。</p>
+    <p class="rm-tip"><b>ボタンの名前や場所は</b>画面の大きさや機種で変わることがあります。見つからないときは、スタッフに声をかけてください。</p>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">7</span>遊び合う</h2>
+    <p class="sub">周りの2人のゲームを遊んで、感想カードにひと言書いて渡しましょう。「ここが楽しかった」「これは何？」など、短くてOKです。</p>
+    <h3>家で（できる人だけ）</h3>
+    <p class="sub">身近な1人（家族・常連さん・活動仲間）に、LINEでゲームを送ってみてください。</p>
+    <div class="rm-prompt" id="pD"></div>
+    <div class="rm-btns"><button class="rm-btn green" data-copy="pD">送る文をコピー</button></div>
+  </section>
+
+  <p class="rm-foot">DigiForest　山中今日子<br><a href="/">digiforestai.com</a></p>
+</main>
+<script>
+(function () {
+  var ids = ['act', 'who', 'chara', 'next', 'url'];
+  var el = {};
+  function get(k) { try { return localStorage.getItem('game-' + k) || ''; } catch (e) { return ''; } }
+  function set(k, v) { try { localStorage.setItem('game-' + k, v); } catch (e) {} }
+  ids.forEach(function (k) { el[k] = document.getElementById(k); el[k].value = get(k); el[k].addEventListener('input', render); });
+  var how = get('how');
+  var chips = document.querySelectorAll('#how .rm-chip');
+  chips.forEach(function (c) {
+    if (c.dataset.v === how) c.classList.add('on');
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.remove('on'); });
+      c.classList.add('on'); how = c.dataset.v; render();
+    });
+  });
+  function v(k, d) { return el[k].value.trim() || d; }
+  function render() {
+    var act = v('act', '（私の活動）');
+    var who = v('who', '（遊んでほしい人）');
+    var h = how || 'おまかせ（AIに考えてもらう）';
+    var chara = el.chara.value.trim();
+    document.getElementById('pA').textContent =
+      '私の活動をテーマにしたゲームを作りたいです。\n' +
+      '私の活動：' + act + '\n' +
+      '登場人物を3人考えて、それぞれ名前・年齢・性別・役割を1行で書いてください。';
+    document.getElementById('pB').textContent =
+      '私の活動を題材にした、ミニゲームを作ってください。\n' +
+      '私の活動：' + act + '\n' +
+      '遊んでほしい人：' + who + '\n' +
+      '遊び方：' + h + '\n' +
+      (chara ? '登場人物：' + chara + '\n' : '') +
+      '・1〜3分で遊べて、終わりがある（点数や結果が出る）\n' +
+      '・パソコンでもスマホでも遊べる\n' +
+      '・HTMLのファイル1つで、画面で遊べる形で見せてください';
+    var nx = v('next', '（次の予定や、知ってほしいこと）');
+    var u = el.url.value.trim();
+    document.getElementById('pC').textContent =
+      'ゲームが終わったら、最後の画面に次の案内を出してください。\n' +
+      '・' + nx + '\n' +
+      (u ? '・「くわしくはこちら」ボタン（リンク先：' + u + '）\n' : '') +
+      'ゲームの楽しさはそのままで、案内は目立ちすぎないようにしてください。\n' +
+      '終わりがないゲームなら、画面の隅に「この活動について」ボタンを置いて、押したら案内が出るようにしてください。';
+    document.getElementById('pD').textContent =
+      'AIと一緒に、' + (el.act.value.trim() ? '私の活動の' : '') + 'ゲームを作ってみました！\n1〜3分で遊べるので、よかったら遊んで感想を聞かせてください。\n（ここにゲームのリンクを貼る）';
+    ids.forEach(function (k) { set(k, el[k].value); });
+    set('how', how);
+  }
+  render();
+  function copy(text, done) {
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); }); }
+    else { fallback(text); done(); }
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copy(document.getElementById(b.dataset.copy).textContent, function () {
+        var t = b.textContent; b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = t; }, 1500);
+      });
+    });
+  });
+  document.querySelectorAll('[data-fix]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copy(b.dataset.fix, function () { b.classList.add('done'); setTimeout(function () { b.classList.remove('done'); }, 1500); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
