@@ -40,6 +40,9 @@
   .rm-fix button { text-align: left; font: inherit; font-size: 16px; background: var(--soft); border: 0; border-radius: 12px; padding: 12px 14px; cursor: pointer; color: var(--ink); line-height: 1.6; }
   .rm-fix button::after { content: "コピー"; float: right; font-size: 13px; font-weight: 700; color: var(--matcha-d); margin-left: 10px; }
   .rm-fix button.done::after { content: "コピーしました"; }
+  .rm-none { margin-top: 12px; background: var(--soft); border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.7; }
+  .rm-none p { margin-bottom: 8px; }
+  .rm-none b { color: var(--orange-d); }
   .rm-tip { font-size: 15px; line-height: 1.7; margin-top: 12px; }
   .rm-tip b { color: var(--orange-d); }
   .rm-step2 { margin-top: 20px; padding-top: 18px; border-top: 2px dashed var(--line); }
@@ -56,7 +59,7 @@
   <div class="rm-head">
     <span class="kicker">AIと一緒に作ってみた　第1回</span>
     <h1>AIでゲームを<br>作ってみよう</h1>
-    <p>自分の活動を題材に、ミニゲームを作ります。<br>使うAIは <b>Claude</b>（claude.ai）です。</p>
+    <p>自分の活動や好きなことを題材に、ミニゲームを作ります。<br>使うAIは <b>Claude</b>（claude.ai）です。</p>
   </div>
 
   <section class="rm-card">
@@ -68,10 +71,20 @@
   <section class="rm-card">
     <h2><span class="n">2</span>3つだけ書く</h2>
     <p class="sub">ここに書くと、下の頼む文に自動で入ります。うまく書けなくて大丈夫です。</p>
-    <label for="act">私の活動（1〜2行）</label>
+    <label for="act">ゲームのテーマ：私の活動や、好きなこと（1〜2行）</label>
     <textarea id="act" placeholder="例：月1回、公民館で親子向けの料理教室をしています。"></textarea>
+    <div class="rm-none">
+      <p><b>活動をしていない人は</b>、身近なことでOKです。押すと例が入るので、自分の言葉に書き換えてください。</p>
+      <div class="rm-chips">
+        <button type="button" class="rm-chip" data-ex="休日にパンを焼くのが好きです。最近はくるみパンに挑戦中です。">好きなこと</button>
+        <button type="button" class="rm-chip" data-ex="宇治に住んでいます。宇治川沿いの散歩道が好きです。">住んでいる町</button>
+        <button type="button" class="rm-chip" data-ex="事務の仕事をしています。仕事で知ったちょっとした豆知識があります。">仕事の豆知識</button>
+        <button type="button" class="rm-chip" data-ex="孫が5歳です。一緒に遊べるものを作りたいです。">家族と遊ぶ</button>
+        <button type="button" class="rm-chip" data-ex="これから、手作りのアクセサリーを売る活動を始めたいと思っています。">これから始めたいこと</button>
+      </div>
+    </div>
     <label for="who">誰に遊んでほしい？</label>
-    <input id="who" type="text" placeholder="例：教室に来る小学生と、その家族">
+    <input id="who" type="text" placeholder="例：教室に来る小学生と家族／孫／友だち">
     <label>どう遊ぶ？（1つ選ぶ）</label>
     <div class="rm-chips" id="how">
       <button type="button" class="rm-chip" data-v="クイズに答える">クイズに答える</button>
@@ -113,7 +126,7 @@
       <button type="button" data-fix="もう少しかんたんにしてください。">もう少しかんたんにしてください。</button>
       <button type="button" data-fix="文字とボタンを大きくして、スマホでも遊びやすくしてください。">文字とボタンを大きくして、スマホでも遊びやすくしてください。</button>
       <button type="button" data-fix="最初に遊び方の説明を1画面で出してください。">最初に遊び方の説明を1画面で出してください。</button>
-      <button type="button" data-fix="色を、私の活動に合う色にしてください。">色を、私の活動に合う色にしてください。</button>
+      <button type="button" data-fix="色を、テーマに合う色にしてください。">色を、テーマに合う色にしてください。</button>
       <button type="button" data-fix="ボタンを押しても動きません。全部直して、もう一度見せてください。">ボタンを押しても動きません。全部直して、もう一度見せてください。</button>
     </div>
 
@@ -171,17 +184,17 @@
   });
   function v(k, d) { return el[k].value.trim() || d; }
   function render() {
-    var act = v('act', '（私の活動）');
+    var act = v('act', '（私の活動や、好きなこと）');
     var who = v('who', '（遊んでほしい人）');
     var h = how || 'おまかせ（AIに考えてもらう）';
     var chara = el.chara.value.trim();
     document.getElementById('pA').textContent =
-      '私の活動をテーマにしたゲームを作りたいです。\n' +
-      '私の活動：' + act + '\n' +
+      'このテーマでゲームを作りたいです。\n' +
+      'テーマ：' + act + '\n' +
       '登場人物を3人考えて、それぞれ名前・年齢・性別・役割を1行で書いてください。';
     document.getElementById('pB').textContent =
-      '私の活動を題材にした、ミニゲームを作ってください。\n' +
-      '私の活動：' + act + '\n' +
+      'このテーマで、ミニゲームを作ってください。\n' +
+      'テーマ：' + act + '\n' +
       '遊んでほしい人：' + who + '\n' +
       '遊び方：' + h + '\n' +
       (chara ? '登場人物：' + chara + '\n' : '') +
@@ -197,10 +210,13 @@
       'ゲームの楽しさはそのままで、案内は目立ちすぎないようにしてください。\n' +
       '終わりがないゲームなら、画面の隅に「この活動について」ボタンを置いて、押したら案内が出るようにしてください。';
     document.getElementById('pD').textContent =
-      'AIと一緒に、' + (el.act.value.trim() ? '私の活動の' : '') + 'ゲームを作ってみました！\n1〜3分で遊べるので、よかったら遊んで感想を聞かせてください。\n（ここにゲームのリンクを貼る）';
+      'AIと一緒に、ゲームを作ってみました！\n1〜3分で遊べるので、よかったら遊んで感想を聞かせてください。\n（ここにゲームのリンクを貼る）';
     ids.forEach(function (k) { set(k, el[k].value); });
     set('how', how);
   }
+  document.querySelectorAll('[data-ex]').forEach(function (b) {
+    b.addEventListener('click', function () { el.act.value = b.dataset.ex; el.act.focus(); render(); });
+  });
   render();
   function copy(text, done) {
     if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); }); }
