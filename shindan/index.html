@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI社員マッチング診断｜DigiForest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --matcha: #4F7D33;
+    --matcha-dark: #3B6025;
+    --matcha-pale: #E8F0E0;
+    --orange: #D9702A;
+    --orange-dark: #B95A1C;
+    --cream: #FFF8EC;
+    --ink: #2B2B2B;
+    --sub: #5E5E5E;
+    --line: #E3D9C6;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+  h1, h2, h3, .btn, .tag {
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  .screen { display: none; }
+  .screen.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .card {
+    background: var(--white);
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    padding: 24px 20px;
+  }
+
+  /* タイトル */
+  .title-card { text-align: center; padding: 36px 20px; }
+  .badge {
+    display: inline-block; background: var(--matcha-pale); color: var(--matcha-dark);
+    border-radius: 999px; padding: 2px 14px; font-size: 15px; font-weight: 700;
+  }
+  .title-card h1 { font-size: 30px; line-height: 1.4; color: var(--matcha-dark); margin: 16px 0 4px; }
+  .title-card .lead { font-size: 21px; color: var(--orange-dark); font-weight: 700; margin: 0 0 20px; font-family: "Zen Maru Gothic", sans-serif; }
+  .note { font-size: 15px; color: var(--sub); }
+  .term {
+    text-align: left; background: var(--cream); border-radius: 12px;
+    padding: 12px 14px; font-size: 15px; margin: 20px 0;
+  }
+  .time { font-size: 17px; margin: 0 0 20px; }
+
+  /* ボタン */
+  .btn {
+    display: block; width: 100%; min-height: 60px; border: none; border-radius: 16px;
+    font-size: 21px; font-weight: 700; cursor: pointer; padding: 12px 16px;
+    transition: background .15s, transform .05s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-main { background: var(--orange); color: var(--white); }
+  .btn-main:hover { background: var(--orange-dark); }
+  .btn-link { text-align: center; text-decoration: none; line-height: 36px; }
+  .btn-main:disabled { background: #CFC6B8; cursor: not-allowed; }
+  .btn-sub {
+    background: transparent; color: var(--matcha-dark); border: 2px solid var(--matcha);
+    min-height: 52px; font-size: 18px; margin-top: 12px;
+  }
+  .btn-sub:hover { background: var(--matcha-pale); }
+  .btn:focus-visible, .choice:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+  /* 進み具合 */
+  .progress { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .bar { flex: 1; height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--matcha); border-radius: 999px; transition: width .3s; }
+  .step { font-size: 15px; color: var(--sub); white-space: nowrap; }
+
+  /* 質問 */
+  .q-label { color: var(--orange-dark); font-weight: 700; font-size: 16px; margin: 0; font-family: "Zen Maru Gothic", sans-serif; }
+  .q-text { font-size: 23px; line-height: 1.5; margin: 4px 0 6px; color: var(--ink); }
+  .q-hint { font-size: 15px; color: var(--sub); margin: 0 0 16px; }
+  .choices { display: grid; gap: 10px; margin-bottom: 20px; }
+  .choice {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px;
+    text-align: left; background: var(--white); color: var(--ink);
+    border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    font: inherit; font-size: 18px; line-height: 1.5; cursor: pointer;
+  }
+  .choice:hover { border-color: var(--matcha); }
+  .choice .mark {
+    flex: none; width: 26px; height: 26px; border: 2px solid #B9AE9A; background: var(--white);
+    display: grid; place-items: center; color: var(--white); font-size: 16px; font-weight: 700;
+  }
+  .choice.multi .mark { border-radius: 7px; }
+  .choice.single .mark { border-radius: 50%; }
+  .choice[aria-pressed="true"] { border-color: var(--matcha); background: var(--matcha-pale); }
+  .choice[aria-pressed="true"] .mark { background: var(--matcha); border-color: var(--matcha); }
+  .choice[aria-pressed="true"] .mark::after { content: "✓"; }
+  .choice .sub { display: block; font-size: 14px; color: var(--sub); }
+  .nav { display: grid; gap: 0; }
+
+  /* 結果 */
+  .result-card { border: 3px solid var(--matcha); padding: 28px 20px 20px; }
+  .result-top { text-align: center; margin-bottom: 18px; }
+  .result-top .pre { font-size: 17px; color: var(--sub); margin: 0; }
+  .result-top h2 { font-size: 28px; line-height: 1.45; color: var(--matcha-dark); margin: 6px 0 0; }
+  .result-top h2 em { font-style: normal; color: var(--orange-dark); }
+  .tag {
+    display: inline-block; background: var(--orange); color: var(--white);
+    border-radius: 999px; padding: 2px 14px; font-size: 14px; margin-bottom: 8px;
+  }
+  .box { border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
+  .box h3 { margin: 0 0 4px; font-size: 18px; }
+  .box p { margin: 0; }
+  .box-reason { background: var(--white); border: 2px solid var(--orange); }
+  .box-reason h3 { color: var(--orange-dark); }
+  .box-do { background: var(--matcha-pale); }
+  .box-do h3 { color: var(--matcha-dark); }
+  .box-rule { background: var(--cream); border: 1px solid var(--line); }
+  .box-rule h3 { color: var(--orange-dark); }
+  .box-start { background: var(--white); border: 2px dashed var(--matcha); }
+  .box-start h3 { color: var(--matcha-dark); }
+  .credit { text-align: right; font-size: 13px; color: var(--sub); margin: 18px 0 0; }
+
+  @media (max-width: 420px) {
+    body { font-size: 17px; }
+    .title-card h1 { font-size: 26px; }
+    .q-text { font-size: 21px; }
+    .result-top h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- 1. タイトル -->
+  <section class="screen active" id="s-title">
+    <div class="card title-card">
+      <span class="badge">選ぶだけの診断</span>
+      <h1>AI社員マッチング診断</h1>
+      <p class="lead">あなたの最初のAI社員は？</p>
+      <p class="time">所要時間：約3〜4分（全9ステップ）</p>
+      <div class="term">
+        <strong>「AI社員」とは</strong>：文章を作るAI（ChatGPTやClaudeなど）に、決まった仕事を1つ受け持ってもらう考え方です。人を雇うのではなく、仕事の「担当」を決めて手伝ってもらいます。
+      </div>
+      <button class="btn btn-main" id="start">診断を始める</button>
+      <p class="note">選んだ内容はこの画面の中だけで使い、保存も送信もしません。</p>
+    </div>
+  </section>
+
+  <!-- 2〜7. 質問（JavaScriptで差し替え） -->
+  <section class="screen" id="s-question">
+    <div class="progress"><div class="bar"><span id="bar"></span></div><span class="step" id="step"></span></div>
+    <div class="card">
+      <p class="q-label" id="q-label"></p>
+      <h2 class="q-text" id="q-text"></h2>
+      <p class="q-hint" id="q-hint"></p>
+      <div class="choices" id="choices"></div>
+      <div class="nav">
+        <button class="btn btn-main" id="next" disabled>次へ</button>
+        <button class="btn btn-sub" id="back">ひとつ戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 結果 -->
+  <section class="screen" id="s-result">
+    <div class="card result-card">
+      <div class="result-top">
+        <span class="tag" id="r-industry"></span>
+        <p class="pre">あなたの最初のAI社員は</p>
+        <h2>『<em id="r-name"></em>』です</h2>
+      </div>
+      <div class="box box-reason">
+        <h3>あなたにこの担当が向いている理由</h3>
+        <p id="r-reason"></p>
+      </div>
+      <div class="box box-do">
+        <h3>この担当がやること</h3>
+        <p id="r-do"></p>
+      </div>
+      <div class="box box-rule">
+        <h3>任せる範囲</h3>
+        <p>下書きまで。送信・確定の最後のボタンは人が押します。</p>
+        <p id="r-audience" style="display:none; margin-top:6px"></p>
+      </div>
+      <div class="box box-rule">
+        <h3>情報の線引き</h3>
+        <p>パスワードやカード情報は渡しません。お客さんの情報は名前を消してから渡します。</p>
+      </div>
+      <div class="box box-start">
+        <h3>あなたに合う始め方</h3>
+        <p id="r-start"></p>
+      </div>
+      <a class="btn btn-main btn-link" href="https://docs.google.com/forms/d/e/1FAIpQLSezwJmGiIuVKAVjF6Yc4sumhlbD1Fi1o1I6HDzuMkTHtGWxJg/viewform" target="_blank" rel="noopener" style="margin-top:20px">この担当を一緒につくる（無料相談）</a>
+      <p class="note" style="text-align:center; margin:6px 0 0">お問い合わせフォームが開きます。診断の結果名を書いてもらえると話が早いです。</p>
+      <button class="btn btn-sub" id="again">もう一度診断する</button>
+      <p class="credit">DigiForest（山中今日子）</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// 担当（タグ）ごとの説明
+const ROLES = {
+  review:   { name: "口コミ返信担当",           do: "Googleマップなどに届いた口コミを読んで、お礼やおわびの返信文を下書きします。お店らしい言葉づかいに合わせて整えます。" },
+  sns:      { name: "SNS投稿担当",              do: "新メニューや営業日のお知らせを、投稿文とハッシュタグ（話題をまとめる目印の言葉）の案にします。写真に添える一言も考えます。" },
+  remind:   { name: "予約のリマインド担当",     do: "予約のお客さんへの前日のご連絡を、日時や人数に合わせて下書きします。うっかり忘れの防止に役立ちます。" },
+  pop:      { name: "チラシ・POPの文案担当",    do: "季節のおすすめやイベントの見出しと説明文を、何通りか案として出します。店頭のPOP（商品の横に置く小さな案内札）にも使えます。" },
+  dconfirm: { name: "予約確認の案内担当",       do: "予約日時の確認や持ち物・注意点の案内メッセージを、患者さんにわかりやすい言葉で下書きします。" },
+  aftercare:{ name: "治療後の注意事項の案内担当", do: "治療ごとの「してほしいこと・控えてほしいこと」を、やさしい言葉の案内文にまとめます。内容は先生が確認してから使います。" },
+  faq:      { name: "よくある質問への返信の下書き担当", do: "診療時間・費用の目安・駐車場など、よく届く質問への返信文を下書きします。答え方のばらつきも減らせます。" },
+  family:   { name: "ご家族向けのお知らせ担当", do: "面会の案内や日々の様子をお伝えするおたよりを、読みやすい文章に整えます。" },
+  handover: { name: "申し送りの要約担当",       do: "メモや話した内容から、次の人に伝えるべき要点を短くまとめます。伝え漏れを減らすのに役立ちます。" },
+  record:   { name: "記録の下書き担当",         do: "箇条書きのメモから、記録の文章の下書きを作ります。書く時間を短くして、確認に時間を回せます。" },
+  event:    { name: "行事の案内担当",           do: "季節の行事のお知らせ文や、掲示物の文案を作ります。" },
+  minutes:  { name: "議事録担当",               do: "打ち合わせのメモや録音の文字起こしから、決まったこと・やることを整理してまとめます。" },
+  mail:     { name: "メール返信の下書き担当",   do: "届いたメールの要点をまとめ、返信文の下書きを作ります。ていねいさの度合いも指定できます。" },
+  research: { name: "調査担当",                 do: "補助金や制度などを調べて、条件・締切・出典を一覧にまとめます。最後は必ず公式ページで確かめます。" },
+  manual:   { name: "マニュアルづくり担当",     do: "いつもの作業の手順を聞き取って、新しい人にもわかる手順書にまとめます。" },
+  account:  { name: "経理の補助担当",           do: "レシートや請求の一覧を整理して、表の形にまとめます。数字の最終確認は人がします。" }
+};
+
+// 業種ごとの仕事（選択肢）とタグ
+const TASKS = {
+  shop: [
+    { t: "review", label: "口コミへの返信を考える", ex: "『美味しかったけど待ち時間が長かった』のような口コミへの返信を考える" },
+    { t: "sns",    label: "InstagramなどSNSの投稿文を考える", ex: "新メニューや営業日のお知らせなど、Instagramの投稿文を考える" },
+    { t: "remind", label: "予約のお客さんへ前日の連絡をする", ex: "明日来るお客さんへ、日時を知らせる連絡をする" },
+    { t: "pop",    label: "チラシ・POP・メニューの文を考える", ex: "季節のおすすめを伝える店頭の札やチラシの文を考える" }
+  ],
+  dental: [
+    { t: "dconfirm",  label: "予約確認や来院前の案内を送る", ex: "予約の前日に、日時と持ち物を知らせる連絡を送る" },
+    { t: "aftercare", label: "治療後の注意事項の説明文をつくる", ex: "治療のあと『今日は硬いものを避けて』などの説明文を作る" },
+    { t: "faq",       label: "患者さんからの問い合わせに返信する", ex: "『駐車場はありますか』のような問い合わせに返信する" }
+  ],
+  care: [
+    { t: "family",   label: "ご家族へのお知らせ・おたよりを書く", ex: "面会の案内や、日々の様子のおたよりを書く" },
+    { t: "handover", label: "申し送りの内容をまとめる", ex: "次の担当への引き継ぎメモを短くまとめる" },
+    { t: "record",   label: "日々の記録を書く", ex: "箇条書きのメモから、日々の記録の文章を作る" },
+    { t: "event",    label: "行事の案内文や掲示物をつくる", ex: "季節の行事のお知らせや掲示物を作る" }
+  ],
+  common: [
+    { t: "minutes",  label: "打ち合わせのメモをまとめる", ex: "打ち合わせのメモから、決まったこととやることをまとめる" },
+    { t: "mail",     label: "メールの返信を書く", ex: "届いたメールへの返信文を書く" },
+    { t: "research", label: "補助金や制度を調べる", ex: "補助金の条件や締め切りを調べてまとめる" },
+    { t: "manual",   label: "作業の手順書・マニュアルをつくる", ex: "いつもの作業を、新しい人にも分かる手順にまとめる" },
+    { t: "account",  label: "帳簿づけ・レシートや請求書の整理", ex: "レシートや請求書を表に整理する" }
+  ]
+};
+
+const INDUSTRIES = [
+  { id: "shop",   label: "お店",           sub: "飲食・小売・美容など" },
+  { id: "dental", label: "歯科",           sub: "歯科医院・クリニック" },
+  { id: "care",   label: "介護・看護",     sub: "施設・訪問サービスなど" },
+  { id: "common", label: "その他・共通",   sub: "事務所・教室・ひとり事業など" }
+];
+
+const NONE = "__none__";
+
+function taskList() {
+  const own = state.industry === "common" ? [] : TASKS[state.industry];
+  return own.concat(TASKS.common).map(x => ({ id: x.t, label: x.label, ex: x.ex }));
+}
+
+const AUDIENCE_WORD = { shop: "お客さん", dental: "患者さん", care: "ご家族", common: "取引先やお客さん" };
+
+const QUESTIONS = [
+  { key: "industry", label: "はじめに", text: "あなたのお仕事に近いものを選んでください", hint: "1つ選んでください", multi: false,
+    options: () => INDUSTRIES.map(x => ({ id: x.id, label: x.label, sub: x.sub })) },
+  { key: "q1", label: "Q1", text: "夜や休みの日に、自分でやっている仕事はどれですか", hint: "当てはまるものをいくつでも選べます", multi: true,
+    options: () => taskList().map(x => ({ id: x.id, label: x.label, sub: x.ex })).concat([{ id: NONE, label: "特にない" }]) },
+  { key: "q2", label: "Q2", text: "毎週・毎月くり返し来る、面倒な仕事はどれですか", hint: "当てはまるものをいくつでも選べます", multi: true,
+    options: () => taskList().map(x => ({ id: x.id, label: x.label, sub: x.ex })).concat([{ id: NONE, label: "特にない" }]) },
+  { key: "q3", label: "Q3", text: "「誰かやってくれたら」と一番思う仕事はどれですか", hint: "1つだけ選んでください", multi: false,
+    options: () => taskList().map(x => ({ id: x.id, label: x.label, sub: x.ex })) },
+  { key: "qtime", label: "Q4", text: "その仕事に、週の中でどれくらい時間を使っていますか", hint: "1つ選んでください", multi: false,
+    options: () => [
+      { id: "t30",    label: "30分くらい" },
+      { id: "t12",    label: "1〜2時間くらい" },
+      { id: "t3",     label: "3時間以上" },
+      { id: "tdaily", label: "毎日少しずつ・数えていない" }
+    ] },
+  { key: "qtrouble", label: "Q5", text: "いちばん困っているのは、どの感じに近いですか", hint: "1つ選んでください", multi: false,
+    options: () => [
+      { id: "notime", label: "時間が足りない" },
+      { id: "hands",  label: "人手が足りない" },
+      { id: "how",    label: "書き方がわからない・迷う" },
+      { id: "later",  label: "つい後回しになる" }
+    ] },
+  { key: "qaudience", label: "Q6", text: "その仕事は、相手と接する仕事ですか", hint: "1つ選んでください", multi: false,
+    options: () => [
+      { id: "out",  label: AUDIENCE_WORD[state.industry] + "に出す文章が多い" },
+      { id: "in",   label: "裏方の作業が多い" },
+      { id: "half", label: "どちらも半分ずつ" }
+    ] },
+  { key: "qcheck", label: "Q7", text: "AIが作ったものを、どう確認したいですか", hint: "1つ選んでください", multi: false,
+    options: () => [
+      { id: "each",   label: "そのつど確認したい" },
+      { id: "weekly", label: "週1回まとめて確認したい" }
+    ] },
+  { key: "qtool", label: "Q8", text: "ふだん使っている道具はどれですか", hint: "1つ選んでください", multi: false,
+    options: () => [
+      { id: "phone", label: "スマホだけ" },
+      { id: "pc",    label: "PCもある" }
+    ] }
+];
+
+let state, idx;
+function reset() {
+  state = { industry: null, q1: [], q2: [], q3: null, qtime: null, qtrouble: null, qaudience: null, qcheck: null, qtool: null };
+  idx = 0;
+}
+
+const $ = id => document.getElementById(id);
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[idx];
+  $("bar").style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+  $("step").textContent = (idx + 1) + " / " + QUESTIONS.length;
+  $("q-label").textContent = q.label;
+  $("q-text").textContent = q.text;
+  $("q-hint").textContent = q.hint;
+  $("next").textContent = idx === QUESTIONS.length - 1 ? "結果を見る" : "次へ";
+
+  const box = $("choices");
+  box.innerHTML = "";
+  q.options().forEach(opt => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "choice " + (q.multi ? "multi" : "single");
+    b.dataset.id = opt.id;
+    b.innerHTML = '<span class="mark"></span><span></span>';
+    b.lastChild.textContent = opt.label;
+    if (opt.sub) {
+      const s = document.createElement("span");
+      s.className = "sub";
+      s.textContent = opt.sub;
+      b.lastChild.appendChild(s);
+    }
+    b.setAttribute("aria-pressed", isSelected(q, opt.id) ? "true" : "false");
+    b.addEventListener("click", () => toggle(q, opt.id));
+    box.appendChild(b);
+  });
+  updateNext();
+}
+
+function isSelected(q, id) {
+  return q.multi ? state[q.key].includes(id) : state[q.key] === id;
+}
+
+function toggle(q, id) {
+  if (q.multi) {
+    let cur = state[q.key];
+    if (id === NONE) cur = cur.includes(NONE) ? [] : [NONE];
+    else {
+      cur = cur.filter(x => x !== NONE);
+      cur = cur.includes(id) ? cur.filter(x => x !== id) : cur.concat(id);
+    }
+    state[q.key] = cur;
+  } else {
+    // 業種を変えたら、仕事の選択はやり直し
+    if (q.key === "industry" && state.industry !== id) { state.q1 = []; state.q2 = []; state.q3 = null; }
+    state[q.key] = id;
+  }
+  document.querySelectorAll("#choices .choice").forEach(b => {
+    b.setAttribute("aria-pressed", isSelected(q, b.dataset.id) ? "true" : "false");
+  });
+  updateNext();
+}
+
+function updateNext() {
+  const q = QUESTIONS[idx];
+  $("next").disabled = q.multi ? state[q.key].length === 0 : !state[q.key];
+}
+
+// Q1・Q2の選択数を数えて最多の担当。同点ならQ3、それでも決まらなければ一覧の順。
+function decide() {
+  const count = {};
+  state.q1.concat(state.q2).forEach(t => { if (t !== NONE) count[t] = (count[t] || 0) + 1; });
+  const max = Math.max(0, ...Object.values(count));
+  if (max === 0) return state.q3;
+  const top = Object.keys(count).filter(t => count[t] === max);
+  if (top.length === 1) return top[0];
+  if (top.includes(state.q3)) return state.q3;
+  return taskList().map(x => x.id).find(t => top.includes(t));
+}
+
+function renderResult() {
+  const tag = decide();
+  const role = ROLES[tag];
+  $("r-industry").textContent = INDUSTRIES.find(x => x.id === state.industry).label;
+  $("r-name").textContent = role.name;
+  $("r-do").textContent = role.do;
+  // 向いている理由：新しい質問は足さず、Q1・Q2・Q3の答えだけで組み立てる
+  const cnt = {};
+  state.q1.concat(state.q2).forEach(t => { if (t !== NONE) cnt[t] = (cnt[t] || 0) + 1; });
+  const chosenLabel = (taskList().find(x => x.id === tag) || {}).label || role.name;
+  let reason;
+  if ((cnt[tag] || 0) >= 2) {
+    reason = "『" + chosenLabel + "』の仕事が、夜や休みの日と、くり返しの仕事の両方で重なっていました。何度も出てくる仕事なので、最初に任せると楽になった実感が出やすいです。";
+  } else if ((cnt[tag] || 0) === 1) {
+    reason = "『" + chosenLabel + "』の仕事が、あなたの答えの中に出てきました。自分でやっている時間がある仕事なので、下書きを任せる始め方と合います。";
+  } else {
+    reason = "一番やってほしい仕事として『" + chosenLabel + "』を選んでいました。いちばん気になっている仕事から始めるのが合います。";
+  }
+  if (state.q3 === tag && (cnt[tag] || 0) >= 1) {
+    reason += "『誰かやってくれたら』と一番思う仕事でもあります。";
+  }
+  // Q4はQ3の仕事について聞いているので、担当がQ3と同じときだけ使う
+  if (state.q3 === tag && (state.qtime === "t3" || state.qtime === "tdaily")) {
+    reason += "週の中でまとまった時間を使っている仕事なので、下書きを任せると時間が戻ってきます。";
+  }
+  const troubleText = {
+    notime: "まず下書きがあると、ゼロから考える時間が減ります。",
+    hands: "もう一人分の手が増える感覚で使えます。",
+    how: "たたき台があると、直すだけになるので迷いが減ります。",
+    later: "下書きが先に用意されていると、手をつけやすくなります。"
+  };
+  if (troubleText[state.qtrouble]) reason += troubleText[state.qtrouble];
+  $("r-reason").textContent = reason;
+  const aud = $("r-audience");
+  if (state.qaudience === "out") {
+    aud.textContent = "外に出る文章なので、最後は必ず人が読んでから出します。";
+    aud.style.display = "";
+  } else {
+    aud.textContent = "";
+    aud.style.display = "none";
+  }
+  const check = state.qcheck === "weekly"
+    ? "週に1回、まとめて下書きを並べてもらい、一気に見て直します。"
+    : "1件ずつ下書きを作ってもらい、そのつど見て直します。";
+  const tool = state.qtool === "pc"
+    ? "PCがあれば、長い文の見比べや手直しが楽になります。"
+    : "スマホのAIアプリだけで始められます。音声入力で話しかけるのも手です。";
+  $("r-start").textContent = check + tool;
+  show("s-result");
+}
+
+$("start").addEventListener("click", () => { reset(); renderQuestion(); show("s-question"); });
+$("next").addEventListener("click", () => {
+  if (idx < QUESTIONS.length - 1) { idx++; renderQuestion(); window.scrollTo(0, 0); }
+  else renderResult();
+});
+$("back").addEventListener("click", () => {
+  if (idx === 0) show("s-title");
+  else { idx--; renderQuestion(); window.scrollTo(0, 0); }
+});
+$("again").addEventListener("click", () => { reset(); show("s-title"); });
+
+reset();
+</script>
+</body>
+</html>
