@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>隣の人とコラボ企画を作ろう｜DigiForest</title>
-<meta name="description" content="2人の活動をかけ合わせたイベントをAI（Claude）と考えて、告知文とチラシまで作るための頼み方のページです。">
+<meta name="description" content="2人のお店・仕事・活動をかけ合わせたイベントをAI（Claude）と考えて、告知文とチラシまで作るための頼み方のページです。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#4f7d33">
@@ -61,25 +61,25 @@
   <div class="rm-head">
     <span class="kicker">AIと一緒に作ってみた　第2回</span>
     <h1>隣の人と<br>コラボ企画を作ろう</h1>
-    <p>2人の活動をかけ合わせたイベントをAIと考えて、<br>告知文とチラシまで仕上げます。使うAIは <b>Claude</b> です。</p>
+    <p>2人のお店・仕事・活動をかけ合わせたイベントをAIと考えて、<br>告知文とチラシまで仕上げます。使うAIは <b>Claude</b> です。</p>
   </div>
 
   <section class="rm-card">
     <h2><span class="n">1</span>2人のことを書く</h2>
-    <p class="sub">ペアになって、お互いの活動を1分ずつ紹介してから書きます。ここに書くと、下の頼む文に自動で入ります。</p>
+    <p class="sub">ペアになって、お互いのお店・仕事・活動を1分ずつ紹介してから書きます。ここに書くと、下の頼む文に自動で入ります。</p>
     <div class="rm-chips" id="mode">
       <button type="button" class="rm-chip on" data-v="pair">2人（3人）で作る</button>
       <button type="button" class="rm-chip" data-v="solo">一人で作る</button>
     </div>
-    <label for="me">私の活動や、好きなこと（1〜2行）</label>
-    <textarea id="me" placeholder="例：月1回、公民館で親子向けの料理教室をしています。"></textarea>
+    <label for="me">私のお店・仕事・活動や、好きなこと（1〜2行）</label>
+    <textarea id="me" placeholder="例：宇治で小さなパン屋をしています。"></textarea>
     <div class="rm-pair">
-      <label for="you">相手の活動や、好きなこと（1〜2行）</label>
-      <textarea id="you" placeholder="例：週末に地域でボッチャの集まりをしています。"></textarea>
+      <label for="you">相手のお店・仕事・活動や、好きなこと（1〜2行）</label>
+      <textarea id="you" placeholder="例：一人で整体院をしています。／週末にボッチャの集まりをしています。"></textarea>
       <p class="rm-hint">3人のときは、2人目と3人目を続けて書いてください。</p>
     </div>
     <div class="rm-none">
-      <b>活動をしていない人は</b>、好きなことや得意なこと（パン作り・散歩・写真など）でOK。意外な組み合わせほど、面白い案が出ます。
+      <b>お店・仕事・活動をしていない人は</b>、好きなことや得意なこと（パン作り・散歩・写真など）でOK。意外な組み合わせほど、面白い案が出ます。
     </div>
     <p class="rm-hint">参加者やお客さんの名前・電話番号などは書かないでください。</p>
   </section>
@@ -166,8 +166,8 @@
 
     <div class="rm-step2">
       <span class="badge">一歩先</span>
-      <h3>自分の活動を覚えた「AI相棒」を作る</h3>
-      <p class="sub">Claudeの「プロジェクト」に活動のことを書いておくと、毎回説明しなくても、わかったうえで告知文や投稿を書いてくれます（無料プランでも作れます）。</p>
+      <h3>自分のお店・仕事を覚えた「AI相棒」を作る</h3>
+      <p class="sub">Claudeの「プロジェクト」にお店・仕事・活動のことを書いておくと、毎回説明しなくても、わかったうえで告知文や投稿を書いてくれます（無料プランでも作れます）。</p>
       <ol class="rm-steps">
         <li>Claudeの左のメニューから「プロジェクト」→「新しいプロジェクト」</li>
         <li>名前を「〇〇の相棒」などにする</li>
@@ -211,16 +211,16 @@
   function v(k, d) { return el[k].value.trim() || d; }
   function render() {
     document.body.classList.toggle('solo', mode === 'solo');
-    var me = v('me', '（私の活動や、好きなこと）');
-    var you = v('you', '（相手の活動や、好きなこと）');
+    var me = v('me', '（私のお店・仕事・活動や、好きなこと）');
+    var you = v('you', '（相手のお店・仕事・活動や、好きなこと）');
     var solo = mode === 'solo';
     document.getElementById('p1').textContent = solo
-      ? '私の活動を生かしたイベントの案を、10個出してください。\n' +
-        '私の活動：' + me + '\n' +
+      ? '私のお店・仕事・活動を生かしたイベントの案を、10個出してください。\n' +
+        '私のお店・仕事・活動：' + me + '\n' +
         '・1つの案を1〜2行で（イベント名・何をするか・誰に来てほしいか）\n' +
         '・半分は、ほかの分野と組み合わせた意外な案にしてください\n' +
         '・小さく始められる案も入れてください'
-      : '2人の活動をかけ合わせた、一緒にやるイベントの案を10個出してください。\n' +
+      : '2人のお店・仕事・活動をかけ合わせた、一緒にやるイベントの案を10個出してください。\n' +
         '1人目：' + me + '\n' +
         '2人目：' + you + '\n' +
         '・1つの案を1〜2行で（イベント名・何をするか・誰に来てほしいか）\n' +
@@ -251,9 +251,9 @@
       '・日にち・場所・参加費・申し込み方法は、決まっていないところを「○○」にしておいてください\n' +
       '・1つずつ順番に作ってください';
     document.getElementById('p4').textContent =
-      'あなたは、私の活動を手伝う相棒です。\n' +
-      '私の活動：' + me + '\n' +
-      '来てほしい人：（例：近所の親子、はじめての人）\n' +
+      'あなたは、私のお店・仕事・活動を手伝う相棒です。\n' +
+      '私のお店・仕事・活動：' + me + '\n' +
+      '来てほしいお客さん・人：（例：近所の親子、はじめての人）\n' +
       '私の口調：（例：やわらかく、です・ます調。絵文字は少しだけ）\n' +
       '使ってほしくない言葉：（例：「〜限定」「急いで」）\n' +
       '告知文や投稿を頼んだら、この内容をふまえて書いてください。わからないことは先に質問してください。';

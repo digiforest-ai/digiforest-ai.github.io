@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初めての人への案内ページを作ろう｜DigiForest</title>
+<meta name="description" content="初めての人が来る前に知りたいことを、AI（Claude）と一緒に1ページにまとめるための頼み方のページです。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#4f7d33">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+  body { font-size: 17px; background: var(--cream); }
+  .rm { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+  .rm-head { text-align: center; padding: 8px 0 4px; }
+  .rm-head .kicker { display: inline-block; font-size: 14px; font-weight: 700; color: var(--matcha-d); background: #fff; border-radius: 999px; padding: 4px 14px; }
+  .rm-head h1 { font-size: 27px; font-weight: 900; line-height: 1.4; margin-top: 8px; }
+  .rm-head p { color: var(--sub); font-size: 15px; margin-top: 6px; line-height: 1.7; }
+  .rm-card { background: #fff; border-radius: var(--radius); padding: 22px 18px; margin-top: 18px; box-shadow: 0 6px 18px rgba(60, 80, 40, .08); }
+  .rm-card h2 { font-size: 21px; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .rm-card h2 .n { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; font-size: 18px; }
+  .rm-card h3 { font-size: 17px; font-weight: 900; margin: 18px 0 6px; }
+  .rm-card .sub { color: var(--sub); font-size: 15px; margin-bottom: 12px; line-height: 1.7; }
+  .rm label { display: block; font-weight: 700; font-size: 15px; margin: 14px 0 6px; }
+  .rm input, .rm textarea { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; color: var(--ink); background: #fff; }
+  .rm textarea { min-height: 90px; resize: vertical; line-height: 1.6; }
+  .rm input:focus, .rm textarea:focus { outline: none; border-color: var(--matcha); }
+  .rm-hint { font-size: 14px; color: var(--sub); margin-top: 6px; line-height: 1.6; }
+  .rm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rm-chip { font: inherit; font-size: 15px; border: 2px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .rm-chip.on { border-color: var(--matcha); background: var(--soft); font-weight: 700; }
+  .rm-steps { margin: 4px 0 12px 1.3em; line-height: 1.8; }
+  .rm-steps li { margin: 2px 0; }
+  .rm-prompt { background: var(--soft); border-left: 5px solid var(--matcha); border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; line-height: 1.75; font-size: 16px; }
+  .rm-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .rm-btn { flex: 1 1 200px; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; background: var(--orange); color: #fff; box-shadow: 0 4px 0 var(--orange-d); padding: 0 18px; }
+  .rm-btn.green { background: var(--matcha); box-shadow: 0 4px 0 var(--matcha-d); }
+  .rm-btn:active { transform: translateY(2px); }
+  .rm-fix { display: grid; gap: 8px; }
+  .rm-fix button { text-align: left; font: inherit; font-size: 16px; background: var(--soft); border: 0; border-radius: 12px; padding: 12px 14px; cursor: pointer; color: var(--ink); line-height: 1.6; }
+  .rm-fix button::after { content: "コピー"; float: right; font-size: 13px; font-weight: 700; color: var(--matcha-d); margin-left: 10px; }
+  .rm-fix button.done::after { content: "コピーしました"; }
+  .rm-none { margin-top: 12px; background: var(--soft); border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.7; }
+  .rm-none b { color: var(--orange-d); }
+  .rm-check { list-style: none; display: grid; gap: 8px; margin: 6px 0 4px; }
+  .rm-check li { background: #fff8ef; border-radius: 12px; padding: 10px 14px; line-height: 1.6; }
+  .rm-check li::before { content: "□ "; font-weight: 700; color: var(--orange-d); }
+  .rm-tip { font-size: 15px; line-height: 1.7; margin-top: 12px; }
+  .rm-tip b { color: var(--orange-d); }
+  .rm-step2 { margin-top: 20px; padding-top: 18px; border-top: 2px dashed var(--line); }
+  .rm-step2 .badge { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: var(--matcha); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+  .rm-solo { display: none; }
+  body.solo .rm-solo { display: block; }
+  body.solo .rm-pair { display: none; }
+  .rm-foot { text-align: center; color: var(--sub); font-size: 14px; margin-top: 28px; }
+  .rm-foot a { color: var(--matcha-d); }
+  .rm-meonly { display: none; }
+  body.mode-me .rm-meonly { display: inline; }
+  body.mode-me p.rm-meonly { display: block; }
+  body.mode-me .rm-actonly { display: none; }
+  .rm-where li::before { content: "→ "; }
+</style>
+</head>
+<body>
+<main class="rm">
+  <div class="rm-head">
+    <span class="kicker">AIと一緒に作ってみた　第3回</span>
+    <h1>初めての人への<br>案内ページを作ろう</h1>
+    <p>初めての人が「行ってみようかな」と思えるページを、<br>AIと一緒に1ページにまとめます。使うAIは <b>Claude</b> です。</p>
+  </div>
+
+  <section class="rm-card">
+    <h2><span class="n">1</span>どんなページにする？</h2>
+    <div class="rm-chips" id="mode">
+      <button type="button" class="rm-chip on" data-v="act">お店・仕事・活動の案内ページ</button>
+      <button type="button" class="rm-chip" data-v="me">自分の紹介ページ</button>
+    </div>
+    <p class="rm-hint rm-actonly">お店・サロン・教室・活動などに、初めてのお客さんや参加者が来る前に読むページです。</p>
+    <p class="rm-hint rm-meonly">お店・仕事・活動をしていない人は、好きなことや、この講座で作ったものを紹介するページにしましょう。</p>
+    <label for="name"><span class="rm-actonly">お店・仕事・活動の名前</span><span class="rm-meonly">ページの名前（ニックネームなど）</span></label>
+    <input id="name" type="text" placeholder="例：ひだまりベーカリー">
+    <label for="act"><span class="rm-actonly">どんなお店・仕事・活動か（1〜2行）</span><span class="rm-meonly">好きなことや、得意なこと（1〜2行）</span></label>
+    <textarea id="act" placeholder="例：宇治で小さなパン屋をしています。焼きたては朝10時から。"></textarea>
+    <label for="who">誰に読んでほしい？</label>
+    <input id="who" type="text" placeholder="例：はじめて来るお客さん">
+
+    <h3>載せたいもの（いくつでも）</h3>
+    <div class="rm-chips" id="items"></div>
+    <p class="rm-hint">参加者やお客さんの名前は書かないでください。公開したページは誰でも見られます。</p>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">2</span>AIにインタビューしてもらう</h2>
+    <p class="sub">いきなり書かずに、AIに質問してもらいながら中身を集めます。うまく答えられなくても、思ったままを書けば大丈夫です。</p>
+    <ol class="rm-steps">
+      <li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>で<b>新しいチャット</b>を開く</li>
+      <li>下の頼む文をコピーして貼り、送る</li>
+      <li>質問に1つずつ答える（話すように書いてOK）</li>
+    </ol>
+    <div class="rm-prompt" id="p1"></div>
+    <div class="rm-btns"><button class="rm-btn" data-copy="p1">頼む文をコピー</button></div>
+    <p class="rm-tip"><b>答えにくい質問は</b>「それはまだ決まっていません」「飛ばしてください」と送ればOK。</p>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">3</span>1ページにまとめる</h2>
+    <p class="sub">インタビューと同じ会話の続きで送ります。入れたいリンクがあれば書いてください（なくてもOK）。</p>
+    <label for="game">第1回のゲームのリンク</label>
+    <input id="game" type="text" placeholder="例：https://claude.ai/public/...">
+    <label for="link">申し込み先や、Instagramなどのリンク</label>
+    <input id="link" type="text" placeholder="例：https://www.instagram.com/...">
+    <div class="rm-prompt" id="p2"></div>
+    <div class="rm-btns"><button class="rm-btn" data-copy="p2">頼む文をコピー</button></div>
+    <p class="rm-tip"><b>第2回のチラシがある人は</b>同じ会話に、チラシの告知文を貼って「この内容も次の予定として入れてください」と送ればOK。</p>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">4</span>直す・安心して使えるか確かめる</h2>
+    <h3>直すときは（押すとコピー）</h3>
+    <div class="rm-fix">
+      <button type="button" data-fix="初めての人の気持ちで読んで、わかりにくいところを3つ教えてください。そのあと直してください。">初めての人の気持ちで読んで、わかりにくいところを3つ教えてください。そのあと直してください。</button>
+      <button type="button" data-fix="スマホで読みやすいように、文字を大きく、文を短くしてください。">スマホで読みやすいように、文字を大きく、文を短くしてください。</button>
+      <button type="button" data-fix="色と雰囲気を、私のお店・仕事・活動に合うようにしてください。">色と雰囲気を、私のお店・仕事・活動に合うようにしてください。</button>
+      <button type="button" data-fix="リンクを押しても開きません。直して、もう一度見せてください。">リンクを押しても開きません。直して、もう一度見せてください。</button>
+    </div>
+    <h3>公開する前に確かめる</h3>
+    <ul class="rm-check">
+      <li>人の写真を使うなら、写っている人に了承をもらった？</li>
+      <li>ほかの人が作った写真・イラスト・ロゴ・キャラクターを、勝手に使っていない？</li>
+      <li>電話番号や住所など、知られたくないことが入っていない？</li>
+      <li>「日本一」「必ず〜できる」など、言い切りすぎていない？</li>
+    </ul>
+    <p class="rm-tip"><b>AIが作った文や絵も</b>最後に使うかどうかを決めるのは自分です。気になるところは、遠慮なく直してもらいましょう。</p>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">5</span>公開して、リンクを貼る</h2>
+    <ol class="rm-steps">
+      <li>ページの画面の右上あたりにある「公開（Publish）」を押して、リンクを作る</li>
+      <li>リンクをコピーして、LINEで自分に送っておく</li>
+      <li>ふだん使っている場所に、リンクを1本貼る</li>
+    </ol>
+    <ul class="rm-check rm-where">
+      <li><b>Instagram</b>：プロフィールを編集 →「リンク」に貼る</li>
+      <li><b>lit.linkなど</b>：リンクを1つ追加して、「初めての方へ」などの名前にする</li>
+      <li><b>今のHP</b>：「初めての方へ」というボタンやリンクを1つ足す</li>
+      <li><b>HPがない人</b>：このページが、最初のHPになります</li>
+    </ul>
+    <p class="rm-tip"><b>ボタンが見つからないとき</b>画面の大きさで場所が変わることがあります。スタッフに声をかけてください。</p>
+
+    <div class="rm-step2">
+      <span class="badge">一歩先</span>
+      <h3>今のHPの文章を、初めての人の目で読んでもらう</h3>
+      <p class="sub">HPやInstagramのプロフィールの文章をコピーして、下の文のあとに貼って送ります。</p>
+      <div class="rm-prompt" id="p3"></div>
+      <div class="rm-btns"><button class="rm-btn green" data-copy="p3">頼む文をコピー</button></div>
+    </div>
+  </section>
+
+  <section class="rm-card">
+    <h2><span class="n">6</span>みんなに見せる</h2>
+    <p class="sub">1人1〜2分で、できたページを見せ合います。「ここを見てほしい」を1つだけ言えばOKです。</p>
+    <div class="rm-none">
+      <b>次の一歩</b>　本格的なHPも、AIと会話しながら作れる時代です。GitHub・Cloudflareという無料のしくみを使うと、かかる費用はほぼドメイン代（年に数千円）だけ。気になる人は、講師に声をかけてください。
+    </div>
+  </section>
+
+  <p class="rm-foot">DigiForest　山中今日子<br><a href="/">digiforestai.com</a></p>
+</main>
+<script>
+(function () {
+  var ITEMS = {
+    act: ['どんなお店・仕事・活動か', 'こんな人におすすめ', '当日の流れ', '持ち物・服装', '料金・参加費', 'よくある質問', '営業日・次の予定', '予約・申し込み方法', 'ゲームで遊ぶ'],
+    me: ['自己紹介', '好きなこと・得意なこと', 'この講座で作ったもの', 'ゲームで遊ぶ', 'これからやってみたいこと', '連絡のしかた']
+  };
+  var DEF = {
+    act: ['どんなお店・仕事・活動か', '当日の流れ', '持ち物・服装', 'よくある質問', '営業日・次の予定', '予約・申し込み方法'],
+    me: ['自己紹介', '好きなこと・得意なこと', 'この講座で作ったもの', 'ゲームで遊ぶ']
+  };
+  var ids = ['name', 'act', 'who', 'game', 'link'];
+  var el = {};
+  function get(k) { try { return localStorage.getItem('annai-' + k) || ''; } catch (e) { return ''; } }
+  function set(k, v) { try { localStorage.setItem('annai-' + k, v); } catch (e) {} }
+  ids.forEach(function (k) { el[k] = document.getElementById(k); el[k].value = get(k); el[k].addEventListener('input', render); });
+  var mode = get('mode') || 'act';
+  var sel = {};
+  sel.act = get('sel-act') ? get('sel-act').split('|') : DEF.act.slice();
+  sel.me = get('sel-me') ? get('sel-me').split('|') : DEF.me.slice();
+  ['act', 'me'].forEach(function (m) {
+    sel[m] = sel[m].filter(function (t) { return ITEMS[m].indexOf(t) >= 0; });
+    if (!sel[m].length) sel[m] = DEF[m].slice();
+  });
+  var box = document.getElementById('items');
+  function drawItems() {
+    box.innerHTML = '';
+    ITEMS[mode].forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rm-chip' + (sel[mode].indexOf(t) >= 0 ? ' on' : ''); b.textContent = t;
+      b.addEventListener('click', function () {
+        var i = sel[mode].indexOf(t);
+        if (i >= 0) sel[mode].splice(i, 1); else sel[mode].push(t);
+        b.classList.toggle('on', i < 0); render();
+      });
+      box.appendChild(b);
+    });
+  }
+  var mchips = document.querySelectorAll('#mode .rm-chip');
+  mchips.forEach(function (c) {
+    c.classList.toggle('on', c.dataset.v === mode);
+    c.addEventListener('click', function () {
+      mchips.forEach(function (x) { x.classList.remove('on'); });
+      c.classList.add('on'); mode = c.dataset.v; drawItems(); render();
+    });
+  });
+  function v(k, d) { return el[k].value.trim() || d; }
+  function render() {
+    document.body.classList.toggle('mode-me', mode === 'me');
+    var me = mode === 'me';
+    var name = v('name', me ? '（ページの名前）' : '（お店・仕事・活動の名前）');
+    var act = v('act', me ? '（好きなことや、得意なこと）' : '（どんなお店・仕事・活動か）');
+    var who = v('who', '初めての人');
+    var order = ITEMS[mode].filter(function (t) { return sel[mode].indexOf(t) >= 0; });
+    var list = order.length ? order.join('、') : '（載せたいもの）';
+    document.getElementById('p1').textContent =
+      (me ? '私を紹介するページを作りたいです。' : '初めてのお客さん・参加者に向けた、お店・仕事・活動の案内ページを作りたいです。') + '\n' +
+      '名前：' + name + '\n' +
+      (me ? '好きなこと・得意なこと：' : 'お店・仕事・活動：') + act + '\n' +
+      '読んでほしい人：' + who + '\n' +
+      '載せたいもの：' + list + '\n' +
+      'ページに必要なことを、私に1つずつ質問してください。\n' +
+      '・質問は1回に1つだけ\n' +
+      '・答えやすいように、例も添えてください\n' +
+      '・全部聞き終わったら「まとめに進みます」と言ってください';
+    var g = el.game.value.trim();
+    var l = el.link.value.trim();
+    document.getElementById('p2').textContent =
+      'ここまでの答えで、' + (me ? '私の紹介ページ' : '初めての人への案内ページ') + 'を1ページ作ってください。\n' +
+      '・載せる順番：' + list + '\n' +
+      (g ? '・「ゲームで遊ぶ」ボタン（リンク先：' + g + '）\n' : '') +
+      (l ? '・' + (me ? '「連絡はこちら」' : '「予約・お問い合わせ」') + 'ボタン（リンク先：' + l + '）\n' : '') +
+      '・' + who + 'が読んで、安心できる言葉で\n' +
+      '・スマホで読みやすく。HTMLのファイル1つで、画面で見られる形で見せてください\n' +
+      '・わからないところは「○○」にしておいてください';
+    document.getElementById('p3').textContent =
+      'このあとに貼るのは、私の' + (me ? '自己紹介' : 'お店・仕事・活動') + 'の文章です。\n' +
+      who + 'の気持ちで読んで、次を教えてください。\n' +
+      '・わかりにくいところ\n' +
+      '・初めての人が知りたいのに、書いていないこと\n' +
+      '・直すとしたら、どう書くか（例を1つ）\n' +
+      '――ここから文章――\n';
+    ids.forEach(function (k) { set(k, el[k].value); });
+    set('mode', mode); set('sel-act', sel.act.join('|')); set('sel-me', sel.me.join('|'));
+  }
+  drawItems();
+  render();
+  function copy(text, done) {
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); }); }
+    else { fallback(text); done(); }
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copy(document.getElementById(b.dataset.copy).textContent, function () {
+        var t = b.textContent; b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = t; }, 1500);
+      });
+    });
+  });
+  document.querySelectorAll('[data-fix]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      copy(b.dataset.fix, function () { b.classList.add('done'); setTimeout(function () { b.classList.remove('done'); }, 1500); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
