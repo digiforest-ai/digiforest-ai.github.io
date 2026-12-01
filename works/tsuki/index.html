@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="源氏物語・宇治十帖の場面を選ぶと、宇治橋から見た夕暮れの宇治川が夜になり、その場面の月が出ます。">
+<title>宇治十帖の月</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* 一枚の写真が主役。夜の藍の地に、月の淡い金を一点だけ。引用は縦書き（広い画面） */
+:root {
+  --night: #0d1322;
+  --night-2: #151d31;
+  --line: #2a3450;
+  --paper: #ece6d6;
+  --mute: #9ea6b8;
+  --moon: #e8d49c;
+  --moon-ink: #1a1608;
+  --display: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--night); color: var(--paper);
+  font-family: var(--body); font-size: 15px; line-height: 1.85;
+}
+.page {
+  max-width: 1080px; margin: 0 auto;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 22px;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 4.4vw, 40px); letter-spacing: .12em; line-height: 1.3; }
+.tag { margin: 0; color: var(--mute); font-size: 14px; letter-spacing: .06em; }
+
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 1600 / 1205; border-radius: 6px; overflow: hidden; background: var(--night-2); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stamp {
+  position: absolute; left: 14px; top: 12px; margin: 0;
+  font-family: var(--display); font-weight: 700; font-size: clamp(13px, 1.8vw, 16px); letter-spacing: .2em;
+  color: var(--paper); text-shadow: 0 1px 6px rgba(0,0,0,.6);
+  transition: opacity .8s;
+}
+.stamp small { display: block; font-family: var(--body); font-weight: 500; font-size: 12px; letter-spacing: .08em; color: var(--mute); }
+
+.picker { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.picker button {
+  font: inherit; color: var(--paper); background: var(--night-2);
+  border: 1px solid var(--line); border-radius: 6px; padding: 10px 8px 9px; cursor: pointer;
+  display: grid; gap: 2px; text-align: left; transition: border-color .2s, background .2s;
+}
+.picker button:hover { border-color: var(--mute); }
+.picker button:focus-visible, .day:focus-visible { outline: 2px solid var(--moon); outline-offset: 2px; }
+.picker button[aria-pressed="true"] { border-color: var(--moon); background: #1d2438; }
+.picker .no { font-size: 11px; color: var(--mute); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.picker .ch { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: .1em; line-height: 1.3; }
+.picker .mn { font-size: 12px; color: var(--moon); line-height: 1.4; }
+
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.quote {
+  margin: 0; font-family: var(--display); font-weight: 500; font-size: 17px; line-height: 2.1; letter-spacing: .06em;
+  writing-mode: vertical-rl; height: 21em; max-width: 100%; overflow-x: auto; justify-self: end;
+  padding-left: 4px;
+}
+.quote cite { display: block; font-style: normal; font-family: var(--body); font-size: 12px; color: var(--mute); letter-spacing: .1em; margin-top: 1em; }
+.note { display: grid; gap: 12px; min-width: 0; }
+.note .one { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.6; color: var(--moon); text-wrap: balance; }
+.note .sum { margin: 0; color: var(--paper); max-width: 34em; }
+.note .meta { margin: 0; color: var(--mute); font-size: 13px; }
+.day {
+  justify-self: start; font: inherit; font-size: 14px; color: var(--paper); background: none;
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; cursor: pointer;
+}
+.day:hover { border-color: var(--mute); }
+footer { color: var(--mute); font-size: 12px; line-height: 1.8; border-top: 1px solid var(--line); padding-top: 14px; }
+footer p { margin: 0; }
+
+@media (max-width: 760px) {
+  .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reading { grid-template-columns: 1fr; gap: 18px; }
+  .quote { writing-mode: horizontal-tb; height: auto; justify-self: stretch; font-size: 16px; line-height: 1.95; }
+}
+</style>
+
+<div class="page">
+  <header>
+    <h1>宇治十帖の月</h1>
+    <p class="tag">千年前の月を、いまの宇治の空に。</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="sky" role="img" aria-label="宇治橋から上流を見た夕暮れの写真。場面を選ぶと夜になり、その場面の月が出ます。"></canvas>
+    <p class="stamp" id="stamp"></p>
+  </div>
+
+  <div class="picker" id="picker" role="group" aria-label="場面をえらぶ"></div>
+
+  <section class="reading" aria-live="polite">
+    <blockquote class="quote" id="quote"></blockquote>
+    <div class="note">
+      <p class="one" id="one"></p>
+      <p class="sum" id="sum"></p>
+      <p class="meta" id="meta"></p>
+      <button class="day" id="day" type="button">いまの宇治（夕暮れ）にもどす</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>写真：宇治橋から上流を望む（2026年12月1日 16:51と17:24）。月：2026年11月25日の朝、宇治で撮った月。どちらも撮影は山中今日子。満ち欠け・星・霧・雪はプログラムで描いています。</p>
+    <p>引用：紫式部『源氏物語』与謝野晶子訳（青空文庫）。ひと言とあらすじは DigiForest によるものです。</p>
+    <p><a href="/works/" style="color:inherit">← つくったもの棚にもどる</a></p>
+  </footer>
+</div>
+
+<script>
+const DUSK = "img/dusk.jpg", NIGHT = "img/night.jpg", MOON = "img/moon.png";
+
+// phase: 0 新月 → .25 上弦 → .5 満月 → .75 下弦。x, y は写真に対する月の位置
+const SCENES = [
+  { id: "hashihime", no: "第四十五帖", ch: "橋姫", moon: "雲間の有明の月",
+    phase: .68, x: .62, y: .22, fog: .55, cloud: true, dawn: .5,
+    quote: "この人は雲間から出てにわかに明るい月の光のさし込んで来た時に、「扇でなくて、これでも月は招いてもいいのですね」と言って空をのぞいた",
+    one: "宇治十帖は、霧の夜ののぞき見から始まる。",
+    sum: "薫が宇治の八の宮の山荘を訪ねると、垣根の向こうで姉妹が琵琶と琴を弾いていた。雲から出た月を、姉妹のひとりが琵琶のばちで招いてみせる。",
+    meta: "秋の終わり・霧の深い明け方" },
+  { id: "shiigamoto", no: "第四十六帖", ch: "椎本", moon: "有明の月",
+    phase: .7, x: .72, y: .2, fog: .15, dawn: .65, shimmer: 1,
+    quote: "有り明けの月が派手に光を放って、宇治川の水の鮮明に澄んで見えるころ、そちらに向いて揚げ戸を上げさせて、二人は外の景色にながめ入っていると、鐘の声がかすかに響いてきた。",
+    one: "いちばん澄んだ月の朝に、いちばん悲しい知らせが届く。",
+    sum: "父の八の宮は山寺にこもっていた。月が宇治川を明るく照らす明け方、姉妹が外をながめていると鐘が鳴り、寺から父の死の知らせが届く。",
+    meta: "秋・夜明け" },
+  { id: "agemaki", no: "第四十七帖", ch: "総角", moon: "十二月の冴えた月",
+    phase: .46, x: .3, y: .17, snow: true, cold: true, shimmer: .6,
+    quote: "十二月の月の冴えてかかった空を、御簾を巻き上げてながめていると、御寺の鐘の声が今日も暮れたとかすかに響いてきた。",
+    one: "京の庭にはない月だ、と薫は思った。",
+    sum: "大君を亡くした薫は、宇治にとどまって喪に服していた。雪の一日が暮れて冴えた月を見上げると、川の岸辺の氷にも月が宿っていた。",
+    meta: "冬・雪の夜" },
+  { id: "sawarabi", no: "第四十八帖", ch: "早蕨", moon: "七日の霞んだ月",
+    phase: .23, x: .8, y: .32, haze: .7,
+    quote: "白く出た七日の月の霞んだのを見て、遠い路に馴れぬ女王は苦しさに歎息しながら、ながむれば山より出でて行く月も世に住みわびて山にこそ入れと口ずさまれるのであった。",
+    one: "住み慣れた宇治を離れる人が見た、半分の月。",
+    sum: "姉を亡くした中の君は、匂宮の住む京へ移ることになった。慣れない夜道で、霞んだ月が山へ沈んでいくのを見て、自分の身を重ねた歌を口ずさむ。",
+    meta: "春・宇治から京への道" },
+  { id: "azumaya", no: "第五十帖", ch: "東屋", moon: "のぼってきた月",
+    phase: .45, x: .2, y: .42, warm: true, fog: .1,
+    quote: "なつかしい絃声を手探りで出し、目は昔の夢を見るように外へ注いでいるうちに、月も出てきた。",
+    one: "薫は浮舟を見ながら、亡き大君を思っていた。",
+    sum: "薫は大君によく似た浮舟を、宇治の山荘へ連れて来た。久しぶりに琴を弾き、昔を思いながら外を見ていると、月がのぼってきた。",
+    meta: "秋・宇治の山荘" },
+  { id: "ukifune", no: "第五十一帖", ch: "浮舟", moon: "有明の月",
+    phase: .72, x: .68, y: .18, dawn: .35, boat: true, shimmer: 1.2,
+    quote: "有明の月が澄んだ空にかかり、水面も曇りなく明るかった。「これが橘の小嶋でございます」",
+    one: "行き先のわからない舟。浮舟という名は、この夜の歌から。",
+    sum: "匂宮は浮舟を小舟に乗せて宇治川を渡る。舟は橘の小島でしばらく止まり、浮舟は「この浮舟ぞ行くへ知られぬ」と詠んだ。",
+    meta: "雪の残るころ・宇治川" }
+];
+
+const $ = id => document.getElementById(id);
+const canvas = $("sky"), ctx = canvas.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const img = new Image(), nightImg = new Image(), moonImg = new Image();
+let W = 0, H = 0, DPR = 1;
+let cur = SCENES[0];
+let night = 0, target = 1, moonA = 0, moonTarget = 1, fx = 0, cloudX = 0;
+let pending = null, t0 = performance.now();
+const moonTex = document.createElement("canvas");
+const stars = Array.from({ length: 140 }, (_, i) => ({ x: rnd(i * 3.1), y: rnd(i * 7.7) * .58, r: .4 + rnd(i * 1.3) * 1.1, p: rnd(i * 5.9) * 6.28 }));
+const flakes = Array.from({ length: 160 }, (_, i) => ({ x: rnd(i * 2.3), y: rnd(i * 4.1), s: .6 + rnd(i * 9.1) * 1.6, v: .02 + rnd(i * 6.7) * .04 }));
+const fogs = Array.from({ length: 7 }, (_, i) => ({ x: rnd(i * 11.3), y: .35 + rnd(i * 3.7) * .45, w: .35 + rnd(i * 2.9) * .35, v: .004 + rnd(i * 8.1) * .006 }));
+function rnd(s) { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+// 月の表面：2026年11月25日の朝に宇治で撮った月の写真（沈む前の金色を、夜の月の色に少し戻す）
+function buildMoon(R) {
+  moonTex.width = moonTex.height = R * 2;
+  const m = moonTex.getContext("2d");
+  m.filter = "saturate(.5) brightness(1.02) contrast(1.3)";
+  m.drawImage(moonImg, 0, 0, R * 2, R * 2);
+  m.filter = "none";
+}
+
+// 光っている部分の形（右が満ちる側）
+function litPath(c, R, p) {
+  const wan = p > .5, q = wan ? 1 - p : p, k = Math.cos(q * Math.PI * 2);
+  c.save(); if (wan) c.scale(-1, 1);
+  c.beginPath(); c.arc(0, 0, R, -Math.PI / 2, Math.PI / 2, false);
+  if (k >= 0) c.ellipse(0, 0, Math.max(k * R, .01), R, 0, Math.PI / 2, -Math.PI / 2, true);
+  else c.ellipse(0, 0, -k * R, R, 0, Math.PI / 2, Math.PI * 1.5, false);
+  c.closePath(); c.restore();
+}
+
+function drawMoon(s, a, time) {
+  const R = W * .042, mx = s.x * W, my = (s.y + (1 - a) * .06) * H;
+  // まわりの光
+  const glowR = R * (s.haze ? 9 : 6);
+  ctx.save(); ctx.globalCompositeOperation = "screen";
+  const gl = ctx.createRadialGradient(mx, my, R * .6, mx, my, glowR);
+  const warm = s.warm ? "255,214,150" : s.cold ? "205,222,255" : "236,226,196";
+  gl.addColorStop(0, `rgba(${warm},${.32 * a * (s.haze ? 1.3 : 1)})`); gl.addColorStop(1, `rgba(${warm},0)`);
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(mx, my, glowR, 0, 7); ctx.fill();
+  ctx.restore();
+  // 影の側（ほんのり見える）
+  ctx.save(); ctx.translate(mx, my); ctx.rotate(-.35);
+  ctx.globalAlpha = a * .12; ctx.drawImage(moonTex, -R, -R, R * 2, R * 2);
+  ctx.globalAlpha = a; litPath(ctx, R, s.phase); ctx.clip();
+  if (s.haze) ctx.filter = "blur(1.2px)";
+  ctx.drawImage(moonTex, -R, -R, R * 2, R * 2);
+  ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = a * .06;
+  ctx.drawImage(moonTex, -R, -R, R * 2, R * 2);
+  ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = a;
+  if (s.warm) { ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = "rgba(255,206,140,.55)"; ctx.fillRect(-R, -R, R * 2, R * 2); }
+  ctx.restore();
+  return { mx, my, R };
+}
+
+function frame(now) {
+  const dt = Math.min(.05, (now - (frame.last || now)) / 1000); frame.last = now;
+  const time = (now - t0) / 1000;
+  const sp = reduce ? 100 : 1;
+  night += Math.sign(target - night) * Math.min(Math.abs(target - night), dt * .42 * sp);
+  const wantMoon = night > .7 ? moonTarget : 0;
+  moonA += Math.sign(wantMoon - moonA) * Math.min(Math.abs(wantMoon - moonA), dt * .6 * sp);
+  if (pending && night <= .45 && moonA <= .01) { cur = pending; pending = null; target = 1; cloudX = 0; renderText(); }
+  fx += Math.sign((target === 1 && !pending ? 1 : 0) - fx) * Math.min(Math.abs((target === 1 && !pending ? 1 : 0) - fx), dt * .5 * sp);
+  draw(time);
+  requestAnimationFrame(frame);
+}
+
+function draw(time) {
+  if (!W) return;
+  const s = cur, n = night;
+  ctx.globalCompositeOperation = "source-over"; ctx.filter = "none"; ctx.globalAlpha = 1;
+  ctx.drawImage(img, 0, 0, W, H);
+  // 夜にする：同じ場所で33分後に撮った夜の写真へ移っていく
+  ctx.globalAlpha = Math.min(1, n * 1.15); ctx.drawImage(nightImg, 0, 0, W, H); ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "multiply";
+  ctx.fillStyle = `rgba(${s.cold ? "120,140,190" : "120,128,170"},${n * .45})`; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = "source-over";
+  const sky = ctx.createLinearGradient(0, 0, 0, H * .62);
+  sky.addColorStop(0, `rgba(6,10,26,${n * .55})`); sky.addColorStop(.6, `rgba(10,15,34,${n * .2})`); sky.addColorStop(1, "rgba(12,18,40,0)");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H * .72);
+  // 夕暮れの途中だけ、空のすそを少し染める
+  const dusk = Math.max(0, 1 - Math.abs(n - .45) / .3);
+  if (dusk > 0) {
+    const dg = ctx.createLinearGradient(0, H * .25, 0, H * .65);
+    dg.addColorStop(0, "rgba(240,150,110,0)"); dg.addColorStop(.8, `rgba(240,150,110,${dusk * .28})`); dg.addColorStop(1, "rgba(240,150,110,0)");
+    ctx.fillStyle = dg; ctx.fillRect(0, H * .25, W, H * .4);
+  }
+  // 有明：夜明け前の空
+  if (s.dawn && fx > 0) {
+    const ag = ctx.createLinearGradient(0, H * .3, 0, H * .66);
+    ag.addColorStop(0, "rgba(150,140,190,0)"); ag.addColorStop(.75, `rgba(170,160,205,${s.dawn * .3 * fx})`); ag.addColorStop(1, "rgba(170,160,205,0)");
+    ctx.fillStyle = ag; ctx.fillRect(0, H * .3, W, H * .36);
+  }
+  // 星
+  const sa = Math.max(0, (n - .6) / .4) * (s.dawn ? 1 - s.dawn * .6 : 1) * (s.haze ? .35 : 1) * (s.snow ? .4 : 1);
+  if (sa > 0) for (const st of stars) {
+    ctx.fillStyle = `rgba(235,235,255,${sa * (.45 + .45 * Math.sin(time * 1.3 + st.p))})`;
+    ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r * DPR, 0, 7); ctx.fill();
+  }
+  const m = drawMoon(s, moonA, time);
+  // 橋姫：雲が月にかかり、やがて晴れる
+  if (s.cloud && moonA > 0) {
+    cloudX = Math.min(1, cloudX + .0016 * (reduce ? 100 : 1));
+    const cx = m.mx + (cloudX - .25) * W * .5;
+    ctx.save(); ctx.globalAlpha = moonA * Math.max(0, 1 - cloudX * 1.1);
+    for (let i = 0; i < 5; i++) {
+      const cg = ctx.createRadialGradient(cx + (i - 2) * m.R * 1.4, m.my + Math.sin(i) * m.R * .5, 0, cx + (i - 2) * m.R * 1.4, m.my + Math.sin(i) * m.R * .5, m.R * 2.2);
+      cg.addColorStop(0, "rgba(28,34,56,.95)"); cg.addColorStop(1, "rgba(28,34,56,0)");
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx + (i - 2) * m.R * 1.4, m.my + Math.sin(i) * m.R * .5, m.R * 2.2, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+  }
+  // 川面の月あかり
+  if (s.shimmer && moonA > 0) {
+    ctx.save(); ctx.globalCompositeOperation = "screen";
+    for (let i = 0; i < 26; i++) {
+      const yy = H * (.955 + rnd(i * 3.3) * .043), w = (6 + rnd(i * 1.7) * 26) * DPR;
+      const a = moonA * s.shimmer * (.25 + .25 * Math.sin(time * 2.2 + i));
+      ctx.fillStyle = `rgba(240,232,200,${a})`;
+      ctx.fillRect(m.mx + (rnd(i * 5.5) - .5) * W * .08 - w / 2, yy, w, 1.4 * DPR);
+    }
+    ctx.restore();
+  }
+  // 浮舟：小舟
+  if (s.boat && fx > 0) {
+    const bx = ((time * .012) % 1.2 - .1) * W, by = H * .972;
+    ctx.save(); ctx.globalAlpha = fx * .9; ctx.fillStyle = "#06080f";
+    ctx.beginPath(); ctx.moveTo(bx - W * .035, by); ctx.quadraticCurveTo(bx, by + H * .012, bx + W * .035, by - H * .004); ctx.lineTo(bx - W * .035, by); ctx.fill();
+    ctx.fillRect(bx + W * .012, by - H * .03, W * .0025, H * .03);
+    ctx.beginPath(); ctx.arc(bx - W * .01, by - H * .012, W * .006, 0, 7); ctx.arc(bx + W * .002, by - H * .011, W * .006, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  // 霧・霞
+  const fogA = (s.fog || 0) * fx + (s.haze ? s.haze * .5 * fx : 0);
+  if (fogA > 0) for (const f of fogs) {
+    f.x = (f.x + f.v * .02) % 1.4;
+    const fxp = (f.x - .2) * W, fyp = f.y * H, fr = f.w * W;
+    ctx.save(); ctx.translate(fxp, fyp); ctx.scale(1, .32);
+    const fg = ctx.createRadialGradient(0, 0, 0, 0, 0, fr);
+    fg.addColorStop(0, `rgba(190,198,220,${.16 * fogA})`); fg.addColorStop(1, "rgba(190,198,220,0)");
+    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, fr, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  // 総角：雪
+  if (s.snow && fx > 0) {
+    ctx.fillStyle = `rgba(240,244,255,${.8 * fx})`;
+    for (const f of flakes) {
+      f.y += f.v * .016; f.x += Math.sin(time + f.s * 3) * .0004;
+      if (f.y > 1) { f.y = -.02; f.x = rnd(f.x * 99 + time); }
+      ctx.beginPath(); ctx.arc(f.x * W, f.y * H, f.s * DPR, 0, 7); ctx.fill();
+    }
+  }
+}
+
+function renderText() {
+  const s = cur;
+  $("stamp").innerHTML = target === 0 && !pending ? "いまの宇治<small>宇治橋から上流・夕暮れ</small>" : `${s.ch}<small>${s.moon}</small>`;
+  $("quote").innerHTML = `「${s.quote}」<cite>『源氏物語』${s.ch}（与謝野晶子訳）</cite>`;
+  $("one").textContent = s.one;
+  $("sum").textContent = s.sum;
+  $("meta").textContent = `${s.no}　${s.meta}`;
+  for (const b of $("picker").children) b.setAttribute("aria-pressed", String(b.dataset.id === s.id && target === 1));
+}
+
+function choose(id) {
+  const s = SCENES.find(x => x.id === id);
+  if (s === cur && target === 1 && !pending) return;
+  if (night < .45) { cur = s; pending = null; target = 1; cloudX = 0; renderText(); return; }
+  pending = s; target = .4; renderText();
+  for (const b of $("picker").children) b.setAttribute("aria-pressed", String(b.dataset.id === id));
+}
+
+for (const s of SCENES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.id = s.id;
+  b.innerHTML = `<span class="no">${s.no}</span><span class="ch">${s.ch}</span><span class="mn">${s.moon}</span>`;
+  b.addEventListener("click", () => choose(s.id));
+  $("picker").appendChild(b);
+}
+$("day").addEventListener("click", () => {
+  pending = null; target = 0; renderText();
+  $("stamp").innerHTML = "いまの宇治<small>宇治橋から上流・夕暮れ</small>";
+});
+
+function resize() {
+  const r = canvas.getBoundingClientRect();
+  DPR = Math.min(2, devicePixelRatio || 1);
+  W = canvas.width = Math.round(r.width * DPR); H = canvas.height = Math.round(r.height * DPR);
+  buildMoon(Math.round(W * .042));
+}
+let loaded = 0;
+for (const [im, src] of [[img, DUSK], [nightImg, NIGHT], [moonImg, MOON]]) {
+  im.onload = () => { if (++loaded === 3) { resize(); renderText(); requestAnimationFrame(frame); } };
+  im.src = src;
+}
+addEventListener("resize", resize);
+</script>
