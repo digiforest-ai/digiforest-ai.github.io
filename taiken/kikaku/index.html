@@ -7,48 +7,51 @@
 <meta name="description" content="2人のお店・仕事・活動をかけ合わせたイベントをAI（Claude）と考えて、告知文とチラシまで作るための頼み方のページです。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#4f7d33">
-<link rel="stylesheet" href="/assets/css/style.css">
+<meta name="theme-color" content="#1f3b5e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261227">
 <style>
   body { font-size: 17px; background: var(--cream); }
   .rm { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
   .rm-head { text-align: center; padding: 8px 0 4px; }
-  .rm-head .kicker { display: inline-block; font-size: 14px; font-weight: 700; color: var(--matcha-d); background: #fff; border-radius: 999px; padding: 4px 14px; }
-  .rm-head h1 { font-size: 27px; font-weight: 900; line-height: 1.4; margin-top: 8px; }
+  .rm-head .kicker { display: inline-block; font-size: 14px; font-weight: 700; color: var(--matcha-d); background: #fff; border-radius: 4px; padding: 4px 14px; }
+  .rm-head h1 { font-size: 27px; font-weight: 500; line-height: 1.4; margin-top: 8px; }
   .rm-head p { color: var(--sub); font-size: 15px; margin-top: 6px; line-height: 1.7; }
-  .rm-card { background: #fff; border-radius: var(--radius); padding: 22px 18px; margin-top: 18px; box-shadow: 0 6px 18px rgba(60, 80, 40, .08); }
-  .rm-card h2 { font-size: 21px; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .rm-card { background: #fff; border-radius: var(--radius); padding: 22px 18px; margin-top: 18px; box-shadow: 0 6px 18px rgba(24, 44, 72, .12); }
+  .rm-card h2 { font-size: 21px; font-weight: 500; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
   .rm-card h2 .n { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; font-size: 18px; }
-  .rm-card h3 { font-size: 17px; font-weight: 900; margin: 18px 0 6px; }
+  .rm-card h3 { font-size: 17px; font-weight: 500; margin: 18px 0 6px; }
   .rm-card .sub { color: var(--sub); font-size: 15px; margin-bottom: 12px; line-height: 1.7; }
   .rm label { display: block; font-weight: 700; font-size: 15px; margin: 14px 0 6px; }
-  .rm input, .rm textarea { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; color: var(--ink); background: #fff; }
+  .rm input, .rm textarea { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 4px; color: var(--ink); background: #fff; }
   .rm textarea { min-height: 90px; resize: vertical; line-height: 1.6; }
   .rm input:focus, .rm textarea:focus { outline: none; border-color: var(--matcha); }
   .rm-hint { font-size: 14px; color: var(--sub); margin-top: 6px; line-height: 1.6; }
   .rm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .rm-chip { font: inherit; font-size: 15px; border: 2px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .rm-chip { font: inherit; font-size: 15px; border: 2px solid var(--line); background: #fff; color: var(--ink); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
   .rm-chip.on { border-color: var(--matcha); background: var(--soft); font-weight: 700; }
   .rm-steps { margin: 4px 0 12px 1.3em; line-height: 1.8; }
   .rm-steps li { margin: 2px 0; }
-  .rm-prompt { background: var(--soft); border-left: 5px solid var(--matcha); border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; line-height: 1.75; font-size: 16px; }
+  .rm-prompt { background: var(--soft); border-left: 5px solid var(--matcha); border-radius: 4px; padding: 14px 16px; white-space: pre-wrap; line-height: 1.75; font-size: 16px; }
   .rm-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .rm-btn { flex: 1 1 200px; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; background: var(--orange); color: #fff; box-shadow: 0 4px 0 var(--orange-d); padding: 0 18px; }
-  .rm-btn.green { background: var(--matcha); box-shadow: 0 4px 0 var(--matcha-d); }
+  .rm-btn { flex: 1 1 200px; min-height: 52px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border: 0; border-radius: 4px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; background: var(--orange); color: #fff; padding: 0 18px; }
+  .rm-btn.green { background: #fff; color: var(--ai); border: 1.5px solid var(--ai); }
   .rm-btn:active { transform: translateY(2px); }
   .rm-fix { display: grid; gap: 8px; }
-  .rm-fix button { text-align: left; font: inherit; font-size: 16px; background: var(--soft); border: 0; border-radius: 12px; padding: 12px 14px; cursor: pointer; color: var(--ink); line-height: 1.6; }
+  .rm-fix button { text-align: left; font: inherit; font-size: 16px; background: var(--soft); border: 0; border-radius: 4px; padding: 12px 14px; cursor: pointer; color: var(--ink); line-height: 1.6; }
   .rm-fix button::after { content: "コピー"; float: right; font-size: 13px; font-weight: 700; color: var(--matcha-d); margin-left: 10px; }
   .rm-fix button.done::after { content: "コピーしました"; }
-  .rm-none { margin-top: 12px; background: var(--soft); border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.7; }
+  .rm-none { margin-top: 12px; background: var(--soft); border-radius: 4px; padding: 12px 14px; font-size: 15px; line-height: 1.7; }
   .rm-none b { color: var(--orange-d); }
   .rm-check { list-style: none; display: grid; gap: 8px; margin: 6px 0 4px; }
-  .rm-check li { background: #fff8ef; border-radius: 12px; padding: 10px 14px; line-height: 1.6; }
+  .rm-check li { background: #faf0ee; border-radius: 4px; padding: 10px 14px; line-height: 1.6; }
   .rm-check li::before { content: "□ "; font-weight: 700; color: var(--orange-d); }
   .rm-tip { font-size: 15px; line-height: 1.7; margin-top: 12px; }
   .rm-tip b { color: var(--orange-d); }
   .rm-step2 { margin-top: 20px; padding-top: 18px; border-top: 2px dashed var(--line); }
-  .rm-step2 .badge { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: var(--matcha); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+  .rm-step2 .badge { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: var(--matcha); border-radius: 4px; padding: 2px 10px; margin-bottom: 6px; }
   .rm-solo { display: none; }
   body.solo .rm-solo { display: block; }
   body.solo .rm-pair { display: none; }
