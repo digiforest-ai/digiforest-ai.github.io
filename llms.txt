@@ -26,4 +26,5 @@
 - [プライバシーポリシー](https://digiforestai.com/privacy/)
 - [スタンプ指示文メーカー（無料ツール）](https://digiforestai.com/stamp/)：お店のLINEスタンプの絵を画像AIで作るための指示文をつくる
 - [つくったもの棚](https://digiforestai.com/works/)：AIと一緒に作った曲・動画・ゲーム・道具の一覧（AIと自分の役割分担つき）
+- [ゲームの型メニュー](https://digiforestai.com/works/kata/)：お店と型を選ぶと、ミニゲームの案とAIへの頼み方が出るページ
 - [活動ポータル（創作活動・宇治案内）](https://digiforestai.com/portal-ja.html)
