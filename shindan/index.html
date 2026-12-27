@@ -6,136 +6,97 @@
 <title>AI社員マッチング診断｜DigiForest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap&text=%E8%A8%BA" rel="stylesheet">
 <style>
+  /* トップページと同じ字と色：白い地・藍・朱を少し */
   :root {
-    --matcha: #4F7D33;
-    --matcha-dark: #3B6025;
-    --matcha-pale: #E8F0E0;
-    --orange: #D9702A;
-    --orange-dark: #B95A1C;
-    --cream: #FFF8EC;
-    --ink: #2B2B2B;
-    --sub: #5E5E5E;
-    --line: #E3D9C6;
-    --white: #FFFFFF;
+    --ji: #f7f6f2; --kami: #fff; --usu: #edf1f6; --era: #dfe8f2; --ink: #1c2733; --sub: #48525e;
+    --ai: #1f3b5e; --ai-d: #152a45; --shu: #b0352a; --line: #cfd7e1; --sen: rgba(31, 59, 94, .26);
+    --min: "Shippori Mincho B1", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    --kage: 0 14px 32px -12px rgba(24, 44, 72, .3);
   }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   html, body { margin: 0; }
-  body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
-    font-size: 18px;
-    line-height: 1.75;
-  }
-  h1, h2, h3, .btn, .tag {
-    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
-  }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  body { background: var(--ji); color: var(--ink); font-family: "Noto Sans JP", "Yu Gothic", "Hiragino Sans", sans-serif; font-size: 18px; line-height: 1.8; }
+  h1, h2, h3 { font-family: var(--min); font-weight: 500; letter-spacing: .04em; word-break: auto-phrase; }
+  p { text-wrap: pretty; }
+  .wrap { max-width: 672px; margin: 0 auto; padding: 32px 16px 56px; }
   .screen { display: none; }
   .screen.active { display: block; animation: fade .25s ease; }
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-  .card {
-    background: var(--white);
-    border: 2px solid var(--line);
-    border-radius: 20px;
-    padding: 24px 20px;
-  }
+  .card { background: var(--kami); border-radius: 6px; padding: 28px 28px 30px; box-shadow: var(--kage); }
 
   /* タイトル */
-  .title-card { text-align: center; padding: 36px 20px; }
-  .badge {
-    display: inline-block; background: var(--matcha-pale); color: var(--matcha-dark);
-    border-radius: 999px; padding: 2px 14px; font-size: 15px; font-weight: 700;
+  .title-card { text-align: center; background: none; box-shadow: none; padding: 0; }
+  .badge { font-size: 15px; color: var(--sub); }
+  .ji { width: 1em; margin: 6px auto 0; font: 400 clamp(210px, 58vw, 290px)/1.06 "Yuji Syuku", "Yu Mincho", serif; color: var(--ai); }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .ji { color: transparent; background: url(/assets/img/hero-asagiri-900.jpg) 50% 88% / auto 112%; -webkit-background-clip: text; background-clip: text; }
   }
-  .title-card h1 { font-size: 30px; line-height: 1.4; color: var(--matcha-dark); margin: 16px 0 4px; }
-  .title-card .lead { font-size: 21px; color: var(--orange-dark); font-weight: 700; margin: 0 0 20px; font-family: "Zen Maru Gothic", sans-serif; }
+  .title-card h1 { font-size: 35px; line-height: 1.4; margin: 10px 0 2px; }
+  .title-card .lead { font: 500 22px/1.6 var(--min); color: var(--shu); letter-spacing: .04em; margin: 0 0 14px; }
   .note { font-size: 15px; color: var(--sub); }
-  .term {
-    text-align: left; background: var(--cream); border-radius: 12px;
-    padding: 12px 14px; font-size: 15px; margin: 20px 0;
-  }
+  .term { text-align: left; background: var(--kami); border-radius: 6px; padding: 16px 20px; font-size: 16px; margin: 0 0 22px; box-shadow: var(--kage); }
   .time { font-size: 17px; margin: 0 0 20px; }
 
   /* ボタン */
-  .btn {
-    display: block; width: 100%; min-height: 60px; border: none; border-radius: 16px;
-    font-size: 21px; font-weight: 700; cursor: pointer; padding: 12px 16px;
-    transition: background .15s, transform .05s;
-  }
-  .btn:active { transform: scale(.98); }
-  .btn-main { background: var(--orange); color: var(--white); }
-  .btn-main:hover { background: var(--orange-dark); }
-  .btn-link { text-align: center; text-decoration: none; line-height: 36px; }
-  .btn-main:disabled { background: #CFC6B8; cursor: not-allowed; }
-  .btn-sub {
-    background: transparent; color: var(--matcha-dark); border: 2px solid var(--matcha);
-    min-height: 52px; font-size: 18px; margin-top: 12px;
-  }
-  .btn-sub:hover { background: var(--matcha-pale); }
-  .btn:focus-visible, .choice:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .btn { display: block; width: 100%; min-height: 60px; border: 1.5px solid var(--ai); border-radius: 4px; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; padding: 11px 16px; transition: background .15s, color .15s; }
+  .btn-main { background: var(--ai); color: #fff; }
+  .btn-main:hover { background: var(--ai-d); }
+  .btn-link { text-align: center; text-decoration: none; line-height: 1.6; word-break: auto-phrase; text-wrap: balance; }
+  .btn-main:disabled { background: #dde2e8; border-color: #dde2e8; color: #5a6470; cursor: not-allowed; }
+  .btn-sub { background: transparent; color: var(--ai); min-height: 52px; font-size: 17px; font-weight: 500; margin-top: 12px; padding: 8px 16px; }
+  .btn-sub:hover { background: var(--usu); }
+  .btn:focus-visible, .choice:focus-visible { outline: 3px solid var(--shu); outline-offset: 2px; }
 
   /* 進み具合 */
-  .progress { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-  .bar { flex: 1; height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
-  .bar span { display: block; height: 100%; background: var(--matcha); border-radius: 999px; transition: width .3s; }
+  .progress { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--ai); transition: width .3s; }
   .step { font-size: 15px; color: var(--sub); white-space: nowrap; }
 
   /* 質問 */
-  .q-label { color: var(--orange-dark); font-weight: 700; font-size: 16px; margin: 0; font-family: "Zen Maru Gothic", sans-serif; }
-  .q-text { font-size: 23px; line-height: 1.5; margin: 4px 0 6px; color: var(--ink); }
+  .q-label { color: var(--shu); font: 500 18px/1.5 var(--min); margin: 0; }
+  .q-text { font-size: 25px; line-height: 1.5; margin: 2px 0 6px; }
   .q-hint { font-size: 15px; color: var(--sub); margin: 0 0 16px; }
-  .choices { display: grid; gap: 10px; margin-bottom: 20px; }
-  .choice {
-    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px;
-    text-align: left; background: var(--white); color: var(--ink);
-    border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px;
-    font: inherit; font-size: 18px; line-height: 1.5; cursor: pointer;
-  }
-  .choice:hover { border-color: var(--matcha); }
-  .choice .mark {
-    flex: none; width: 26px; height: 26px; border: 2px solid #B9AE9A; background: var(--white);
-    display: grid; place-items: center; color: var(--white); font-size: 16px; font-weight: 700;
-  }
-  .choice.multi .mark { border-radius: 7px; }
+  .choices { display: grid; gap: 10px; margin-bottom: 22px; }
+  .choice { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 60px; text-align: left; background: var(--usu); color: var(--ink); border: 2px solid transparent; border-radius: 4px; padding: 11px 14px; font: inherit; font-size: 18px; line-height: 1.5; cursor: pointer; }
+  .choice:hover { border-color: #8fa3bb; }
+  .choice .mark { flex: none; width: 26px; height: 26px; border: 1.5px solid #72849a; background: #fff; display: grid; place-items: center; color: #fff; font-size: 16px; font-weight: 700; }
+  .choice.multi .mark { border-radius: 4px; }
   .choice.single .mark { border-radius: 50%; }
-  .choice[aria-pressed="true"] { border-color: var(--matcha); background: var(--matcha-pale); }
-  .choice[aria-pressed="true"] .mark { background: var(--matcha); border-color: var(--matcha); }
+  .choice[aria-pressed="true"] { border-color: var(--ai); background: var(--era); }
+  .choice[aria-pressed="true"] .mark { background: var(--ai); border-color: var(--ai); }
   .choice[aria-pressed="true"] .mark::after { content: "✓"; }
   .choice .sub { display: block; font-size: 14px; color: var(--sub); }
   .nav { display: grid; gap: 0; }
 
   /* 結果 */
-  .result-card { border: 3px solid var(--matcha); padding: 28px 20px 20px; }
-  .result-top { text-align: center; margin-bottom: 18px; }
-  .result-top .pre { font-size: 17px; color: var(--sub); margin: 0; }
-  .result-top h2 { font-size: 28px; line-height: 1.45; color: var(--matcha-dark); margin: 6px 0 0; }
-  .result-top h2 em { font-style: normal; color: var(--orange-dark); }
-  .tag {
-    display: inline-block; background: var(--orange); color: var(--white);
-    border-radius: 999px; padding: 2px 14px; font-size: 14px; margin-bottom: 8px;
-  }
-  .box { border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
-  .box h3 { margin: 0 0 4px; font-size: 18px; }
-  .box p { margin: 0; }
-  .box-reason { background: var(--white); border: 2px solid var(--orange); }
-  .box-reason h3 { color: var(--orange-dark); }
-  .box-do { background: var(--matcha-pale); }
-  .box-do h3 { color: var(--matcha-dark); }
-  .box-rule { background: var(--cream); border: 1px solid var(--line); }
-  .box-rule h3 { color: var(--orange-dark); }
-  .box-start { background: var(--white); border: 2px dashed var(--matcha); }
-  .box-start h3 { color: var(--matcha-dark); }
+  .result-card { padding: 0 28px 24px; overflow: hidden; }
+  .result-top { text-align: center; margin: 0 -28px 10px; padding: 34px 20px 36px; background: linear-gradient(160deg, #2a4b74, var(--ai-d)); color: #fff; }
+  .tag { display: inline-block; border: 1px solid rgba(255, 255, 255, .6); border-radius: 3px; padding: 1px 14px; font-size: 14px; margin-bottom: 12px; }
+  .result-top .pre { font-size: 17px; margin: 0; }
+  .result-top h2 { font-size: 33px; line-height: 1.5; margin: 4px 0 0; text-wrap: balance; }
+  .result-top h2 em { font-style: normal; }
+  .box { padding: 18px 0; border-top: 1px solid var(--sen); }
+  .result-top + .box { border-top: 0; }
+  .box h3 { margin: 0 0 4px; font-size: 20px; }
+  .box p { margin: 0; font-size: 17px; }
+  .box-reason h3 { color: var(--shu); }
+  .box-start { background: var(--usu); border: 0; border-radius: 4px; padding: 16px 18px; }
   .credit { text-align: right; font-size: 13px; color: var(--sub); margin: 18px 0 0; }
 
-  @media (max-width: 420px) {
+  @media (max-width: 480px) {
     body { font-size: 17px; }
-    .title-card h1 { font-size: 26px; }
-    .q-text { font-size: 21px; }
-    .result-top h2 { font-size: 24px; }
+    .wrap { padding-top: 20px; }
+    .card { padding: 24px 18px; } .title-card { padding: 0; } .result-card { padding: 0 18px 22px; } .result-top { margin: 0 -18px 8px; padding: 28px 14px 30px; }
+    .title-card h1 { font-size: 27px; } .title-card .lead { font-size: 20px; }
+    .q-text { font-size: 22px; } .btn-main { font-size: 19px; } .box h3 { font-size: 18.5px; letter-spacing: .01em; }
+    .result-top h2 { font-size: 26px; }
   }
+  @media (prefers-reduced-motion: reduce) { .screen.active { animation: none; } }
 </style>
 </head>
 <body>
@@ -145,6 +106,7 @@
   <section class="screen active" id="s-title">
     <div class="card title-card">
       <span class="badge">選ぶだけの診断</span>
+      <div class="ji" aria-hidden="true">診</div>
       <h1>AI社員マッチング診断</h1>
       <p class="lead">あなたの最初のAI社員は？</p>
       <p class="time">所要時間：約3〜4分（全9ステップ）</p>
