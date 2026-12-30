@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>隣の人とコラボ企画を作ろう｜DigiForest</title>
-<meta name="description" content="2人のお店・仕事・活動をかけ合わせたイベントをAI（Claude）と考えて、告知文とチラシまで作るための頼み方のページです。">
+<meta name="description" content="2人のお店・仕事・活動をかけ合わせたイベントをAI（GeminiかClaude）と考えて、告知文とチラシまで作るための頼み方のページです。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1f3b5e">
@@ -57,6 +57,7 @@
   body.solo .rm-pair { display: none; }
   .rm-foot { text-align: center; color: var(--sub); font-size: 14px; margin-top: 28px; }
   .rm-foot a { color: var(--matcha-d); }
+.ai-c{display:none}body.ai-claude .ai-c{display:inline}body.ai-claude .ai-g{display:none}
 </style>
 </head>
 <body>
@@ -64,7 +65,11 @@
   <div class="rm-head">
     <span class="kicker">AIと一緒に作ってみた　第2回</span>
     <h1>隣の人と<br>コラボ企画を作ろう</h1>
-    <p>2人のお店・仕事・活動をかけ合わせたイベントをAIと考えて、<br>告知文とチラシまで仕上げます。使うAIは <b>Claude</b> です。</p>
+    <p>2人のお店・仕事・活動をかけ合わせたイベントをAIと考えて、<br>告知文とチラシまで仕上げます。使うAIは <b>Gemini</b> です。使い慣れた人は <b>Claude</b> でもOK。</p>
+    <div class="rm-chips" id="ai" style="justify-content:center;margin-top:14px">
+      <button type="button" class="rm-chip" data-v="gemini">Geminiで作る</button>
+      <button type="button" class="rm-chip" data-v="claude">Claudeで作る</button>
+    </div>
   </div>
 
   <section class="rm-card">
@@ -90,7 +95,7 @@
   <section class="rm-card">
     <h2><span class="n">2</span>企画案を10個出してもらう</h2>
     <ol class="rm-steps">
-      <li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>で<b>新しいチャット</b>を開く</li>
+      <li><span class="ai-g"><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></span><span class="ai-c"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></span>で<b>新しいチャット</b>を開く</li>
       <li>下の頼む文をコピーして貼り、送る</li>
       <li>出てきた10個を<span class="rm-pair">2人で</span>読んで、「やってみたい」を1つ選ぶ</li>
     </ol>
@@ -131,18 +136,13 @@
   </section>
 
   <section class="rm-card">
-    <h2><span class="n">5</span>思い込み、入っていない？</h2>
-    <p class="sub">できたチラシと告知文を、<span class="rm-pair">2人で</span>見直します。AIは、ありがちな人物や役割を出すことがあります。</p>
-    <ul class="rm-check">
-      <li>絵や文に出てくる人は、どんな性別・年齢の人？</li>
-      <li>「お母さん向け」「男性の方へ」など、来てほしい人をせまくしていない？</li>
-      <li>準備・料理・司会・力仕事など、役割を誰がやることになっている？</li>
-      <li>本当に来てほしい人が「自分も行っていいんだ」と思える？</li>
-    </ul>
-    <h3>直す文の例（押すとコピー）</h3>
+    <h2><span class="n">5</span>来てほしい人は、入っている？</h2>
+    <p class="sub">できたチラシの絵を、<span class="rm-pair">2人で</span>見てみましょう。</p>
+    <p class="rm-tip"><b>この絵に、あなたが来てほしい人は入っていますか</b><br>年配の人、親子、一人で来る人など。足したい人を自分で決めて、AIに頼みます。</p>
+    <h3>頼む文の例（押すとコピー）</h3>
     <div class="rm-fix">
-      <button type="button" data-fix="チラシに出てくる人を、いろいろな年齢・性別の人にしてください。">チラシに出てくる人を、いろいろな年齢・性別の人にしてください。</button>
-      <button type="button" data-fix="「お母さんと子ども」ではなく「おうちの人と子ども」のように、誰でも来やすい言葉にしてください。">「お母さんと子ども」ではなく「おうちの人と子ども」のように、誰でも来やすい言葉にしてください。</button>
+      <button type="button" data-fix="チラシの絵に、一人で来た人も入れてください。">チラシの絵に、一人で来た人も入れてください。</button>
+      <button type="button" data-fix="チラシの絵に、親子と年配の人も入れてください。">チラシの絵に、親子と年配の人も入れてください。</button>
     </div>
     <p class="rm-tip"><b>自分の言葉で</b>「ここが気になる」と思ったところを、そのまま頼んでOKです。</p>
   </section>
@@ -150,9 +150,9 @@
   <section class="rm-card">
     <h2><span class="n">6</span>持ち帰る</h2>
     <ol class="rm-steps">
-      <li>チラシの画面の右上あたりにある「公開（Publish）」を押して、リンクを作る</li>
-      <li>リンクを開いて、キーボードの「Ctrl＋P」→ 送り先を「PDFに保存」にして保存</li>
-      <li>インスタ用の画像は、「画像として保存」ボタンで保存する（うまくいかないときは、画面のスクリーンショットでもOK）</li>
+      <li>チラシの画面の右上あたりにある<span class="ai-g">「共有」</span><span class="ai-c">「公開（Publish）」</span>を押して、リンクを作る</li>
+      <li>チラシの近くにある「印刷」ボタンを押し、送り先を「PDFに保存」にして保存（ボタンがないときは「印刷ボタンをつけてください」と頼む）</li>
+      <li>インスタ用の画像は、「画像として保存」ボタンで保存する（見つからないときは、画面の上に並んだボタンから「Instagram画像」を開く。うまくいかないときは、画面のスクリーンショットでもOK）</li>
       <li>告知文は、コピーしてLINEのKeepメモなどに貼っておく</li>
     </ol>
     <p class="rm-tip"><b>写真を使うときは</b>写っている人に、のせてよいか聞いてからにしましょう。参加者の名前や連絡先は、チラシにも告知文にも入れません。</p>
@@ -170,9 +170,9 @@
     <div class="rm-step2">
       <span class="badge">一歩先</span>
       <h3>自分のお店・仕事を覚えた「AI相棒」を作る</h3>
-      <p class="sub">Claudeの「プロジェクト」にお店・仕事・活動のことを書いておくと、毎回説明しなくても、わかったうえで告知文や投稿を書いてくれます（無料プランでも作れます）。</p>
+      <p class="sub"><span class="ai-g">Geminiの「Gem」</span><span class="ai-c">Claudeの「プロジェクト」</span>にお店・仕事・活動のことを書いておくと、毎回説明しなくても、わかったうえで告知文や投稿を書いてくれます。</p>
       <ol class="rm-steps">
-        <li>Claudeの左のメニューから「プロジェクト」→「新しいプロジェクト」</li>
+        <li><span class="ai-g">Geminiの左のメニューから「Gem」→「Gemを作成」</span><span class="ai-c">Claudeの左のメニューから「プロジェクト」→「新しいプロジェクト」</span></li>
         <li>名前を「〇〇の相棒」などにする</li>
         <li>「指示」の欄に、下の文をコピーして貼る（中身は自分用に直す）</li>
       </ol>
@@ -191,6 +191,7 @@
   function set(k, v) { try { localStorage.setItem('kikaku-' + k, v); } catch (e) {} }
   ids.forEach(function (k) { el[k] = document.getElementById(k); el[k].value = get(k); el[k].addEventListener('input', render); });
   var mode = get('mode') || 'pair';
+  var ai = get('ai') === 'claude' ? 'claude' : 'gemini';
   var pic = (get('picset') || 'flyer,insta').split(',').filter(Boolean);
   function group(id, cur, cb) {
     var chips = document.querySelectorAll('#' + id + ' .rm-chip');
@@ -203,6 +204,7 @@
     });
   }
   group('mode', mode, function (v) { mode = v; });
+  group('ai', ai, function (v) { ai = v; });
   document.querySelectorAll('#pic .rm-chip').forEach(function (c) {
     c.classList.toggle('on', pic.indexOf(c.dataset.v) >= 0);
     c.addEventListener('click', function () {
@@ -214,6 +216,7 @@
   function v(k, d) { return el[k].value.trim() || d; }
   function render() {
     document.body.classList.toggle('solo', mode === 'solo');
+    document.body.classList.toggle('ai-claude', ai === 'claude');
     var me = v('me', '（私のお店・仕事・活動や、好きなこと）');
     var you = v('you', '（相手のお店・仕事・活動や、好きなこと）');
     var solo = mode === 'solo';
@@ -248,9 +251,9 @@
     if (pic.indexOf('insta') >= 0) items.push('Instagram投稿用の正方形の画像（1080×1080）。「画像として保存」ボタンをつけて、PNGで保存できるようにしてください');
     if (pic.indexOf('story') >= 0) items.push('Instagramストーリーズ用の縦長の画像（1080×1920）。「画像として保存」ボタンをつけて、PNGで保存できるようにしてください');
     document.getElementById('p3').textContent =
-      'このイベントの告知を作ってください。\n' +
+      (ai === 'gemini' ? 'Canvasで、' : '') + 'このイベントの告知を作ってください。\n' +
       items.map(function (t, i) { return (i + 1) + '. ' + t; }).join('\n') + '\n' +
-      (items.length > 2 ? '・絵がある物には、イベントの雰囲気が伝わるイラストを入れてください\n' : '') +
+      (items.length > 2 ? '・絵がある物には、イベントの雰囲気が伝わるイラストを入れてください。参加している人の絵も入れてください\n' : '') +
       '・日にち・場所・参加費・申し込み方法は、決まっていないところを「○○」にしておいてください\n' +
       '・1つずつ順番に作ってください';
     document.getElementById('p4').textContent =
@@ -261,7 +264,7 @@
       '使ってほしくない言葉：（例：「〜限定」「急いで」）\n' +
       '告知文や投稿を頼んだら、この内容をふまえて書いてください。わからないことは先に質問してください。';
     ids.forEach(function (k) { set(k, el[k].value); });
-    set('mode', mode); set('picset', pic.join(','));
+    set('mode', mode); set('ai', ai); set('picset', pic.join(','));
   }
   render();
   function copy(text, done) {
