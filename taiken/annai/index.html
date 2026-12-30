@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>初めての人への案内ページを作ろう｜DigiForest</title>
-<meta name="description" content="初めての人が来る前に知りたいことを、AI（Claude）と一緒に1ページにまとめるための頼み方のページです。">
+<meta name="description" content="初めての人が来る前に知りたいことを、AI（GeminiかClaude）と一緒に1ページにまとめるための頼み方のページです。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1f3b5e">
@@ -62,6 +62,7 @@
   body.mode-me p.rm-meonly { display: block; }
   body.mode-me .rm-actonly { display: none; }
   .rm-where li::before { content: "→ "; }
+.ai-c{display:none}body.ai-claude .ai-c{display:inline}body.ai-claude .ai-g{display:none}
 </style>
 </head>
 <body>
@@ -69,7 +70,11 @@
   <div class="rm-head">
     <span class="kicker">AIと一緒に作ってみた　第3回</span>
     <h1>初めての人への<br>案内ページを作ろう</h1>
-    <p>初めての人が「行ってみようかな」と思えるページを、<br>AIと一緒に1ページにまとめます。使うAIは <b>Claude</b> です。</p>
+    <p>初めての人が「行ってみようかな」と思えるページを、<br>AIと一緒に1ページにまとめます。使うAIは <b>Gemini</b> です。使い慣れた人は <b>Claude</b> でもOK。</p>
+    <div class="rm-chips" id="ai" style="justify-content:center;margin-top:14px">
+      <button type="button" class="rm-chip" data-v="gemini">Geminiで作る</button>
+      <button type="button" class="rm-chip" data-v="claude">Claudeで作る</button>
+    </div>
   </div>
 
   <section class="rm-card">
@@ -96,7 +101,7 @@
     <h2><span class="n">2</span>AIにインタビューしてもらう</h2>
     <p class="sub">いきなり書かずに、AIに質問してもらいながら中身を集めます。うまく答えられなくても、思ったままを書けば大丈夫です。</p>
     <ol class="rm-steps">
-      <li><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>で<b>新しいチャット</b>を開く</li>
+      <li><span class="ai-g"><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></span><span class="ai-c"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a></span>で<b>新しいチャット</b>を開く</li>
       <li>下の頼む文をコピーして貼り、送る</li>
       <li>質問に1つずつ答える（話すように書いてOK）</li>
     </ol>
@@ -109,7 +114,7 @@
     <h2><span class="n">3</span>1ページにまとめる</h2>
     <p class="sub">インタビューと同じ会話の続きで送ります。入れたいリンクがあれば書いてください（なくてもOK）。</p>
     <label for="game">第1回のゲームのリンク</label>
-    <input id="game" type="text" placeholder="例：https://claude.ai/public/...">
+    <input id="game" type="text" placeholder="例：https://share.gemini.google/...">
     <label for="link">申し込み先や、Instagramなどのリンク</label>
     <input id="link" type="text" placeholder="例：https://www.instagram.com/...">
     <div class="rm-prompt" id="p2"></div>
@@ -139,7 +144,7 @@
   <section class="rm-card">
     <h2><span class="n">5</span>公開して、リンクを貼る</h2>
     <ol class="rm-steps">
-      <li>ページの画面の右上あたりにある「公開（Publish）」を押して、リンクを作る</li>
+      <li>ページの画面の右上あたりにある<span class="ai-g">「共有」</span><span class="ai-c">「公開（Publish）」</span>を押して、リンクを作る</li>
       <li>リンクをコピーして、LINEで自分に送っておく</li>
       <li>ふだん使っている場所に、リンクを1本貼る</li>
     </ol>
@@ -216,7 +221,14 @@
     });
   });
   function v(k, d) { return el[k].value.trim() || d; }
+  var ai = get('ai') === 'claude' ? 'claude' : 'gemini';
+  document.querySelectorAll('#ai .rm-chip').forEach(function (c) {
+    c.addEventListener('click', function () { ai = c.dataset.v; render(); });
+  });
   function render() {
+    document.body.classList.toggle('ai-claude', ai === 'claude');
+    document.querySelectorAll('#ai .rm-chip').forEach(function (c) { c.classList.toggle('on', c.dataset.v === ai); });
+    set('ai', ai);
     document.body.classList.toggle('mode-me', mode === 'me');
     var me = mode === 'me';
     var name = v('name', me ? '（ページの名前）' : '（お店・仕事・活動の名前）');
@@ -237,7 +249,7 @@
     var g = el.game.value.trim();
     var l = el.link.value.trim();
     document.getElementById('p2').textContent =
-      'ここまでの答えで、' + (me ? '私の紹介ページ' : '初めての人への案内ページ') + 'を1ページ作ってください。\n' +
+      (ai === 'gemini' ? 'Canvasで、' : '') + 'ここまでの答えで、' + (me ? '私の紹介ページ' : '初めての人への案内ページ') + 'を1ページ作ってください。\n' +
       '・載せる順番：' + list + '\n' +
       (g ? '・「ゲームで遊ぶ」ボタン（リンク先：' + g + '）\n' : '') +
       (l ? '・' + (me ? '「連絡はこちら」' : '「予約・お問い合わせ」') + 'ボタン（リンク先：' + l + '）\n' : '') +
